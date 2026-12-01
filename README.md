@@ -51,4 +51,6 @@ Alle Begriffe stehen in `index.html` im Array `PAARE`. Jeder Eintrag hat diese F
 
 ## Technik
 
-Eine einzige Datei `index.html` ohne Abhängigkeiten (nur Google Fonts). Einstellungen und Bestwerte werden im Browser (localStorage) gespeichert und bleiben auf dem jeweiligen Gerät.
+Die Seite besteht aus `index.html` und der Schrift Nunito im Ordner `fonts` (SIL Open Font License, siehe `fonts/OFL.txt`). Es werden keine externen Dienste geladen, also auch keine Google Fonts. Einstellungen und Bestwerte werden nur im Browser (localStorage) gespeichert und bleiben auf dem jeweiligen Gerät.
+
+Getestet für Computer, iPad und Handy, im hellen und dunklen Modus.
