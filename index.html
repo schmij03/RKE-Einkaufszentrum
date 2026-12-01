@@ -6,10 +6,16 @@
 <!-- ARTIFACT-START -->
 <title>Ethik-Memory Einkaufszentrum</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<meta name="description" content="Ethik-Memory zum Schauplatz Einkaufszentrum: Begriffe lernen für die Prüfung, 1. Sekundarschule.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='2' width='26' height='28' rx='5' fill='%230f766e'/%3E%3Ctext x='16' y='23' font-size='18' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3E%3F%3C/text%3E%3C/svg%3E">
 <style>
+@font-face {
+  font-family: "Nunito";
+  src: url("fonts/nunito.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
 /* Layout: Kopf wie ein Wegweiser im Einkaufszentrum, darunter Einstellungen und das Spielfeld.
    Farben wie die gedruckten Karten: Begriffe gruen, Erklaerungen gelb, Rueckseite petrol. */
 :root {
@@ -32,8 +38,8 @@
   --ok: #15803d;
   --fehler: #c2410c;
   --schatten: 0 1px 2px rgba(18, 48, 43, .08), 0 4px 14px rgba(18, 48, 43, .06);
-  --f-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --f-text: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-display: "Nunito", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-text: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
   --f-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
@@ -78,7 +84,7 @@ body {
 }
 .wrap > * { min-width: 0; }
 button, input { font: inherit; color: inherit; }
-button { cursor: pointer; }
+button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid var(--erkl-rand); outline-offset: 2px; }
 
 /* Kopf */
@@ -91,7 +97,7 @@ button { cursor: pointer; }
   background: var(--teal); color: var(--teal-ink); border-radius: 6px; padding: 3px 8px;
 }
 h1 {
-  font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 6vw, 3.1rem);
+  font-family: var(--f-display); font-weight: 900; font-size: clamp(2rem, 6vw, 3.1rem);
   line-height: 1.02; margin: 0; letter-spacing: -.02em; text-wrap: balance;
 }
 h1 .gelb { color: var(--erkl-label); }
@@ -124,7 +130,6 @@ h1 .gelb { color: var(--erkl-label); }
   border-radius: 10px; padding: 9px 16px; box-shadow: var(--schatten);
 }
 .knopf.sek { background: var(--bg); color: var(--ink); border: 1.5px solid var(--line); box-shadow: none; }
-.knopf.gelb { background: var(--erkl-rand); color: #1d1503; }
 .einst .knopf { margin-left: auto; }
 /* Spielstand */
 .stand { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -155,8 +160,8 @@ h1 .gelb { color: var(--erkl-label); }
 .face-text {
   align-self: center; text-align: center; hyphens: auto; overflow-wrap: break-word; color: var(--ink);
 }
-.face.b .face-text { font-family: var(--f-display); font-weight: 800; font-size: clamp(.85rem, 12.5cqi, 1.45rem); line-height: 1.1; }
-.face.e .face-text { font-size: clamp(.68rem, 8.6cqi, .98rem); line-height: 1.25; }
+.face.b .face-text { font-family: var(--f-display); font-weight: 900; font-size: 1rem; font-size: clamp(.85rem, 12.5cqi, 1.45rem); line-height: 1.1; }
+.face.e .face-text { font-size: .72rem; font-size: clamp(.68rem, 8.6cqi, .98rem); line-height: 1.25; }
 .face-nr { justify-self: end; font-size: .68rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .face.b .face-nr { color: var(--begriff-label); }
 .face.e .face-nr { color: var(--erkl-label); }
@@ -168,7 +173,7 @@ h1 .gelb { color: var(--erkl-label); }
 }
 .mk {
   position: relative; aspect-ratio: 3 / 4; max-width: 100%; border: 0; padding: 0; background: none;
-  perspective: 900px; border-radius: 12px;
+  perspective: 900px; border-radius: 12px; -webkit-user-select: none; user-select: none;
 }
 .mk-inner {
   position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .42s cubic-bezier(.3, .7, .3, 1);
@@ -181,7 +186,7 @@ h1 .gelb { color: var(--erkl-label); }
   display: grid; place-content: center; justify-items: center; gap: 4px; box-shadow: var(--schatten);
   background-image: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, .14) 0 28%, transparent 29%);
 }
-.mk-rueck .fz { font-family: var(--f-display); font-weight: 800; font-size: 2.3rem; line-height: 1; }
+.mk-rueck .fz { font-family: var(--f-display); font-weight: 900; font-size: 2.3rem; line-height: 1; }
 .mk-rueck small { font-size: .6rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .mk:not(.offen):not(.weg):hover .mk-rueck { filter: brightness(1.08); }
 .mk.weg .face { opacity: .55; }
@@ -191,6 +196,7 @@ h1 .gelb { color: var(--erkl-label); }
 /* Dialog */
 dialog {
   border: 0; border-radius: 18px; padding: 0; width: min(520px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px); overflow: auto;
   background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
 }
 dialog::backdrop { background: rgba(6, 24, 21, .55); }
@@ -232,7 +238,7 @@ details p { margin: 8px 0 2px; }
   position: relative; border: 2px solid; border-radius: 12px; padding: 9px 11px; text-align: left;
   display: flex; gap: 8px; align-items: center; justify-content: space-between; min-height: 52px; min-width: 0;
 }
-.zk.b { background: var(--begriff-bg); border-color: var(--begriff-rand); font-family: var(--f-display); font-weight: 800; font-size: 1.05rem; hyphens: auto; overflow-wrap: anywhere; }
+.zk.b { background: var(--begriff-bg); border-color: var(--begriff-rand); font-family: var(--f-display); font-weight: 900; font-size: 1.05rem; hyphens: auto; overflow-wrap: anywhere; }
 .zk.e { background: var(--erkl-bg); border-color: var(--erkl-rand); font-size: .93rem; line-height: 1.3; }
 .zk .nr { font-family: var(--f-text); font-size: .72rem; font-weight: 700; flex: none; color: var(--muted); }
 .zk.sel { box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px var(--teal); }
@@ -252,7 +258,7 @@ details p { margin: 8px 0 2px; }
   background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
 }
 .eintrag .n { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); padding-top: 2px; }
-.eintrag .t { font-family: var(--f-display); font-weight: 800; font-size: 1.15rem; line-height: 1.2; overflow-wrap: anywhere; }
+.eintrag .t { font-family: var(--f-display); font-weight: 900; font-size: 1.15rem; line-height: 1.2; overflow-wrap: anywhere; }
 .eintrag .x { display: grid; gap: 6px; min-width: 0; }
 .eintrag .erk { margin: 0; padding: 6px 10px; border-radius: 8px; background: var(--erkl-bg); border-left: 4px solid var(--erkl-rand); }
 .eintrag .bsp { margin: 0; font-size: .92rem; color: var(--muted); }
@@ -268,7 +274,7 @@ details p { margin: 8px 0 2px; }
   .eintrag .x { grid-column: 1 / -1; }
   .einst .knopf { margin-left: 0; }
   .paar { grid-template-columns: 1fr; }
-  .paar .face { min-height: 110px; }
+  .paar .face { min-height: 84px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mk-inner { transition: none; }
@@ -340,7 +346,7 @@ details p { margin: 8px 0 2px; }
   var PAARE = [
     { n: 1, set: 'pruefung', stern: true, b: 'Tierwohl',
       e: 'Einem Tier geht es gut: Es ist gesund, hat keine Schmerzen und kann so leben, wie es seiner Art entspricht.',
-      bsp: 'Hühner aus Freilandhaltung können draussen picken, scharren und sich im Sand baden.' },
+      bsp: 'Hühner aus Freilandhaltung können draussen picken, scharren und ein Sandbad nehmen.' },
     { n: 2, set: 'pruefung', stern: true, b: 'Verantwortung',
       e: 'Für die Folgen des eigenen Handelns einstehen, auch gegenüber anderen Menschen und Tieren.',
       bsp: 'Ich habe im Laden aus Versehen ein Glas zerbrochen und sage es dem Personal, statt wegzugehen.' },
@@ -352,7 +358,7 @@ details p { margin: 8px 0 2px; }
       bsp: 'Im Food Court bestelle ich eine Gemüselasagne. Käse und Eier esse ich trotzdem.' },
     { n: 5, set: 'pruefung', b: 'vegan',
       e: 'Ganz ohne tierische Produkte leben und essen, also auch ohne Milch, Eier und Honig.',
-      bsp: 'Ein Burger mit Pflanzen-Patty ohne Käse, dazu ein Kakao mit Hafermilch.' },
+      bsp: 'Ein Linsencurry mit Reis, dazu ein Kakao mit Hafermilch statt Kuhmilch.' },
     { n: 6, set: 'pruefung', b: 'Bedürfnis',
       e: 'Etwas, das ein Mensch zum Leben braucht, zum Beispiel Essen, Wasser oder ein Dach über dem Kopf.',
       bsp: 'Im Winter brauche ich eine warme Jacke, sonst friere ich.' },
@@ -364,7 +370,7 @@ details p { margin: 8px 0 2px; }
       bsp: 'Ehrlichkeit: Ich sage an der Kasse, dass ich zu viel Rückgeld bekommen habe.' },
     { n: 9, set: 'pruefung', b: 'Wertkonflikt',
       e: 'Zwei Dinge, die uns wichtig sind, stehen gegeneinander. Man kann nicht beide ganz erfüllen.',
-      bsp: 'Mir ist Tierwohl wichtig, aber der Chicken-Burger schmeckt mir sehr (Genuss).' },
+      bsp: 'Mir ist Tierwohl wichtig, aber der günstige Chicken-Burger schmeckt mir sehr gut (Genuss).' },
     { n: 10, set: 'pruefung', b: 'Konsum',
       e: 'Waren und Dienstleistungen kaufen und verbrauchen.',
       bsp: 'Ich kaufe im Einkaufszentrum ein T-Shirt und lasse danach beim Coiffeur die Haare schneiden.' },
@@ -379,7 +385,7 @@ details p { margin: 8px 0 2px; }
       e: 'So leben und einkaufen, dass die Natur geschont wird und auch Menschen in Zukunft noch gut leben können.',
       bsp: 'Ich lasse meine Jacke mit dem kaputten Reissverschluss flicken, statt eine neue zu kaufen.' },
     { n: 14, set: 'erweiterung', b: 'fairer Handel',
-      e: 'Die Bäuerinnen und Arbeiter bekommen einen gerechten Lohn und arbeiten unter guten Bedingungen.',
+      e: 'Die Menschen, die ein Produkt herstellen, bekommen einen fairen Preis oder Lohn und arbeiten unter guten Bedingungen.',
       bsp: 'Bei Schokolade mit Fairtrade-Zeichen bekommen die Kakaobauern einen besseren Preis.' },
     { n: 15, set: 'erweiterung', b: 'Label',
       e: 'Ein Zeichen auf der Verpackung, das zeigt, dass ein Produkt bestimmte Regeln erfüllt.',
@@ -406,7 +412,7 @@ details p { margin: 8px 0 2px; }
       e: 'Man tut etwas, weil die anderen es erwarten, und nicht, weil man es selbst will.',
       bsp: 'Alle in der Clique kaufen den gleichen Hoodie, also kaufe ich ihn auch, obwohl er mir nicht gefällt.' },
     { n: 23, set: 'erweiterung', b: 'Statussymbol',
-      e: 'Ein teurer Gegenstand, mit dem jemand zeigen will, dass er wichtig oder reich ist.',
+      e: 'Ein teurer Gegenstand, mit dem man zeigen will, dass man wichtig oder reich ist.',
       bsp: 'Das neuste Handy oder eine teure Markentasche, die man allen zeigt.' },
     { n: 24, set: 'erweiterung', b: 'Norm',
       e: 'Eine Regel, die sagt, wie man sich verhalten soll.',
@@ -436,6 +442,12 @@ details p { margin: 8px 0 2px; }
       try { localStorage.setItem('ethikmemory:' + k, JSON.stringify(v)); } catch (e) { /* ohne Speicher weiter */ }
     }
   };
+  function ruhig() {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+  }
+  function zeigeAn(el) { if (el) el.scrollIntoView({ behavior: ruhig() ? 'auto' : 'smooth', block: 'start' }); }
+  var SETNAME = { pruefung: 'Prüfung', erweiterung: 'Erweiterung', alle: 'Alle' };
+
   function zeit(sek) {
     var m = Math.floor(sek / 60), s = sek % 60;
     return m + ':' + (s < 10 ? '0' : '') + s;
@@ -485,16 +497,40 @@ details p { margin: 8px 0 2px; }
      MEMORY
      ========================================================= */
   var M = null;
+  var dlg = $('#dlg');
+  var dlgWahl = null;
+  dlg.addEventListener('cancel', function (e) { e.preventDefault(); });
+  // Der Dialog kann auch ohne Knopf zugehen (z. B. zweimal Escape). Dann zaehlt das Paar ohne Beispiel.
+  dlg.addEventListener('close', function () {
+    var wahl = dlgWahl === true;
+    dlgWahl = null;
+    if (M && !M.aus && M.aktPaar) paarEntscheid(wahl);
+  });
+  function dialogZu(wahl) {
+    dlgWahl = wahl;
+    if (typeof dlg.close === 'function') { dlg.close(); return; }
+    dlg.removeAttribute('open');
+    dlgWahl = null;
+    if (M && !M.aus && M.aktPaar) paarEntscheid(wahl);
+  }
+
+  function memoryStopp() {
+    if (!M) return;
+    M.aus = true;
+    clearTimeout(M.falschTimer); clearTimeout(M.paarTimer); clearInterval(M.uhr);
+    M.falschTimer = M.paarTimer = M.uhr = null;
+    if (dlg.open) { if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open'); }
+  }
 
   function memoryStart() {
-    stoppeUhr();
+    memoryStopp();
     var karten = [];
     auswahl().forEach(function (p) {
       karten.push({ p: p, art: 'b', zustand: 'zu' });
       karten.push({ p: p, art: 'e', zustand: 'zu' });
     });
     M = {
-      karten: mische(karten), offen: [], sperre: false, falschTimer: null,
+      karten: mische(karten), offen: [], sperre: false, falschTimer: null, paarTimer: null, aus: false,
       zuege: 0, sek: 0, uhr: null, gestartet: false,
       liste: [], mitBsp: 0, aktPaar: null
     };
@@ -532,10 +568,12 @@ details p { margin: 8px 0 2px; }
 
   function starteUhr() {
     if (M.gestartet) return;
-    M.gestartet = true;
-    M.uhr = setInterval(function () {
-      M.sek++;
-      var u = $('#uhr'); if (u) u.textContent = zeit(M.sek);
+    var spiel = M;
+    spiel.gestartet = true;
+    spiel.uhr = setInterval(function () {
+      if (spiel.aus) return;
+      spiel.sek++;
+      var u = $('#uhr'); if (u) u.textContent = zeit(spiel.sek);
     }, 1000);
   }
   function stoppeUhr() { if (M && M.uhr) { clearInterval(M.uhr); M.uhr = null; } }
@@ -562,8 +600,12 @@ details p { margin: 8px 0 2px; }
   }
 
   function klickKarte(i) {
-    if (!M || M.fertig) return;
-    if (M.falschTimer) { zudecken(); return; }
+    if (!M || M.aus || M.fertig) return;
+    if (M.falschTimer) {
+      var warOffen = M.offen.slice();
+      zudecken();
+      if (warOffen.indexOf(i) >= 0) return;
+    }
     if (M.sperre) return;
     var k = M.karten[i];
     if (!k || k.zustand !== 'zu') return;
@@ -576,18 +618,24 @@ details p { margin: 8px 0 2px; }
     M.zuege++;
     zeichneStand();
     var a = M.karten[M.offen[0]], b = M.karten[M.offen[1]];
+    var spiel = M;
     M.sperre = true;
     if (a.p.n === b.p.n) {
-      setTimeout(function () { paarDialog(a.p); }, 550);
+      M.paarTimer = setTimeout(function () {
+        if (spiel !== M || spiel.aus) return;
+        spiel.paarTimer = null;
+        paarDialog(a.p);
+      }, 550);
     } else {
       M.offen.forEach(function (j) { karteEl(j).classList.add('falsch'); });
-      meldung('Kein Paar. Tippe auf eine Karte oder warte kurz.');
-      M.falschTimer = setTimeout(zudecken, 1900);
+      meldung('Kein Paar. Merk dir die Karten und tippe auf die nächste.');
+      M.falschTimer = setTimeout(function () {
+        if (spiel !== M || spiel.aus) return;
+        zudecken();
+      }, 1900);
     }
   }
 
-  var dlg = $('#dlg');
-  dlg.addEventListener('cancel', function (e) { e.preventDefault(); });
 
   function paarDialog(p) {
     M.aktPaar = p;
@@ -599,12 +647,13 @@ details p { margin: 8px 0 2px; }
     $('#dlg-ja').textContent = 'Beispiel gesagt';
     $('#dlg-nein').textContent = 'Weiter ohne Beispiel';
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    dlgWahl = null;
     $('#dlg-ja').focus();
   }
 
   function paarEntscheid(mitBeispiel) {
-    if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open');
     var p = M.aktPaar;
+    M.aktPaar = null;
     M.offen.forEach(function (j) {
       M.karten[j].zustand = 'weg';
       var el = karteEl(j);
@@ -619,8 +668,8 @@ details p { margin: 8px 0 2px; }
     if (M.karten.every(function (k) { return k.zustand === 'weg'; })) { memoryEnde(); return; }
     meldung(mitBeispiel ? 'Paar gefunden. Weiter so!' : 'Paar gefunden. Versuch beim nächsten Paar ein Beispiel zu sagen.');
   }
-  $('#dlg-ja').addEventListener('click', function () { paarEntscheid(true); });
-  $('#dlg-nein').addEventListener('click', function () { paarEntscheid(false); });
+  $('#dlg-ja').addEventListener('click', function () { dialogZu(true); });
+  $('#dlg-nein').addEventListener('click', function () { dialogZu(false); });
 
   function memoryEnde() {
     M.fertig = true;
@@ -649,7 +698,7 @@ details p { margin: 8px 0 2px; }
     h += '<div class="zeile"><span>Züge</span><span>' + M.zuege + '</span></div>' +
       '<div class="zeile"><span>Zeit</span><span>' + zeit(M.sek) + '</span></div>';
     if (rekord) {
-      h += '<div class="zeile"><span>Bestwert (' + paare + ' Paare)</span><span>' + rekord.zuege + ' Züge</span></div>';
+      h += '<div class="zeile"><span>Bestwert (' + SETNAME[einst.set] + ', ' + paare + ' Paare)</span><span>' + rekord.zuege + ' Züge</span></div>';
       if (neuerRekord) h += '<p class="mitte"><b>Neuer Bestwert!</b></p>';
     }
     h += '<hr><p class="mitte">Danke für deinen Einkauf.<br>Bitte Begriffe nicht umtauschen.</p>' +
@@ -659,7 +708,7 @@ details p { margin: 8px 0 2px; }
     meldung('Alle Paare gefunden!');
     $('#nochmals').addEventListener('click', memoryStart);
     $('#zur-liste').addEventListener('click', function () { wechsle('begriffe'); });
-    $('#ende').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    zeigeAn($('#ende'));
   }
 
   /* =========================================================
@@ -680,7 +729,7 @@ details p { margin: 8px 0 2px; }
     });
     $('#panel').innerHTML =
       '<div class="stand" id="zstand"></div>' +
-      '<p class="status" id="status" aria-live="polite">Tippe einen Begriff an und dann die passende Erklärung. Umgekehrt geht es auch.</p>' +
+      '<p class="status" id="status" aria-live="polite">Tippe oder klicke einen Begriff an und dann die passende Erklärung. Umgekehrt geht es auch.</p>' +
       '<div class="zuord"><div class="spalte"><h3>Begriffe</h3>' + hb + '</div>' +
       '<div class="spalte"><h3>Erklärungen</h3>' + he + '</div></div><div id="ende"></div>';
     zStand();
@@ -721,7 +770,9 @@ details p { margin: 8px 0 2px; }
       Z.sperre = true;
       [eb, ee].forEach(function (b) { b.classList.add('falsch'); });
       meldung('Passt nicht. Versuch es nochmals.');
+      var runde = Z;
       setTimeout(function () {
+        if (runde !== Z) return;
         [eb, ee].forEach(function (b) { b.classList.remove('falsch', 'sel'); });
         Z.sel = { b: null, e: null };
         Z.sperre = false;
@@ -738,7 +789,7 @@ details p { margin: 8px 0 2px; }
     meldung('Super, alles zugeordnet!');
     $('#nochmals').addEventListener('click', zuordnenStart);
     $('#zum-memory').addEventListener('click', function () { wechsle('memory'); });
-    $('#ende').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    zeigeAn($('#ende'));
   }
 
   /* =========================================================
@@ -758,7 +809,7 @@ details p { margin: 8px 0 2px; }
       PAARE.filter(function (p) { return p.set === g.set; }).forEach(function (p) {
         h += '<article class="eintrag"><span class="n">' + p.n + '</span>' +
           '<span class="t" lang="de-CH">' + esc(p.b) + (p.stern ? ' <span class="stern" aria-label="Prüfung Teil 1">★</span>' : '') + '</span>' +
-          '<div class="x"><p class="erk" tabindex="' + (selbsttest ? 0 : -1) + '"><span>' + esc(p.e) + '</span></p>' +
+          '<div class="x"><p class="erk"' + (selbsttest ? ' tabindex="0" role="button" aria-label="Erklärung zu ' + esc(p.b) + ' aufdecken"' : '') + '><span>' + esc(p.e) + '</span></p>' +
           '<p class="bsp"><b>Beispiel:</b> ' + esc(p.bsp) + '</p></div></article>';
       });
       h += '</section>';
@@ -769,7 +820,7 @@ details p { margin: 8px 0 2px; }
 
   function aufdecken(erk) {
     var eintrag = erk.closest('.eintrag');
-    if (eintrag) { eintrag.classList.add('auf'); erk.removeAttribute('tabindex'); }
+    if (eintrag) { eintrag.classList.add('auf'); ['tabindex', 'role', 'aria-label'].forEach(function (a) { erk.removeAttribute(a); }); }
   }
 
   /* =========================================================
@@ -777,7 +828,7 @@ details p { margin: 8px 0 2px; }
      ========================================================= */
   function starteModus() {
     zeigeEinst();
-    if (einst.modus !== 'memory') stoppeUhr();
+    memoryStopp();
     if (einst.modus === 'memory') memoryStart();
     else if (einst.modus === 'zuordnen') zuordnenStart();
     else begriffeZeigen();
@@ -788,7 +839,7 @@ details p { margin: 8px 0 2px; }
       try { history.replaceState(null, '', '#' + modus); } catch (e) { location.hash = modus; }
     }
     starteModus();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: ruhig() ? 'auto' : 'smooth' });
   }
 
   document.querySelector('.tabs').addEventListener('click', function (e) {
