@@ -6,7 +6,7 @@
 <!-- ARTIFACT-START -->
 <title>Ethik-Memory Einkaufszentrum</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Ethik-Memory zum Schauplatz Einkaufszentrum: Begriffe lernen für die Prüfung, 1. Sekundarschule.">
+<meta name="description" content="Ethik-Memory zum Schauplatz Einkaufszentrum: Begriffe lernen, 1. Sekundarschule.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='2' width='26' height='28' rx='5' fill='%230f766e'/%3E%3Ctext x='16' y='23' font-size='18' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3E%3F%3C/text%3E%3C/svg%3E">
 <style>
 @font-face {
@@ -34,7 +34,6 @@
   --erkl-label: #94600a;
   --rueck: #10736b;
   --rueck-ink: #ffffff;
-  --stern: #eab308;
   --ok: #15803d;
   --fehler: #c2410c;
   --schatten: 0 1px 2px rgba(18, 48, 43, .08), 0 4px 14px rgba(18, 48, 43, .06);
@@ -48,7 +47,7 @@
     --teal: #2fb5a5; --teal-ink: #062521;
     --begriff-bg: #133630; --begriff-rand: #2fb5a5; --begriff-label: #5fd3c4;
     --erkl-bg: #362b0f; --erkl-rand: #d69e14; --erkl-label: #f3c44f;
-    --rueck: #0f6a62; --rueck-ink: #e8fffb; --stern: #facc15; --ok: #4ade80; --fehler: #fb923c;
+    --rueck: #0f6a62; --rueck-ink: #e8fffb; --ok: #4ade80; --fehler: #fb923c;
     --schatten: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 14px rgba(0, 0, 0, .25);
     color-scheme: dark;
   }
@@ -58,7 +57,7 @@
   --teal: #2fb5a5; --teal-ink: #062521;
   --begriff-bg: #133630; --begriff-rand: #2fb5a5; --begriff-label: #5fd3c4;
   --erkl-bg: #362b0f; --erkl-rand: #d69e14; --erkl-label: #f3c44f;
-  --rueck: #0f6a62; --rueck-ink: #e8fffb; --stern: #facc15; --ok: #4ade80; --fehler: #fb923c;
+  --rueck: #0f6a62; --rueck-ink: #e8fffb; --ok: #4ade80; --fehler: #fb923c;
   --schatten: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 14px rgba(0, 0, 0, .25);
   color-scheme: dark;
 }
@@ -143,7 +142,6 @@ h1 .gelb { color: var(--erkl-label); }
 .mini { width: 14px; height: 14px; border-radius: 4px; border: 2px solid; display: inline-block; }
 .mini.b { background: var(--begriff-bg); border-color: var(--begriff-rand); }
 .mini.e { background: var(--erkl-bg); border-color: var(--erkl-rand); }
-.stern { color: var(--stern); font-size: 1.05em; line-height: 1; }
 
 .face {
   position: absolute; inset: 0; border-radius: 12px; border: 2px solid; padding: 8px 9px;
@@ -253,6 +251,7 @@ details p { margin: 8px 0 2px; }
 .gruppe { display: grid; gap: 10px; }
 .gruppe h2 { font-family: var(--f-display); font-size: 1.35rem; margin: 10px 0 0; }
 .gruppe .hinweis { margin: 0; color: var(--muted); font-size: .92rem; }
+.einst[hidden] { display: none; }
 .eintrag {
   display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) minmax(0, 2fr); gap: 4px 14px; align-items: start;
   background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
@@ -285,9 +284,9 @@ details p { margin: 8px 0 2px; }
 <body>
 <div class="wrap">
   <header class="kopf">
-    <div class="wegweiser"><span class="schild">Ethik</span> Schauplatz Einkaufszentrum · Begriffe für die Prüfung</div>
+    <div class="wegweiser"><span class="schild">RKE</span> Ethik · Schauplatz Einkaufszentrum · Begriffe lernen</div>
     <h1>Ethik-<span class="gelb">Memory</span></h1>
-    <p class="intro">Finde zu jedem grünen Begriff die passende gelbe Erklärung. Sag bei jedem Paar laut <b>ein eigenes Beispiel</b>. So lernst du die Begriffe für die Prüfung.</p>
+    <p class="intro">Finde zu jedem grünen Begriff die passende gelbe Erklärung. Sag bei jedem Paar laut <b>ein eigenes Beispiel</b>. So lernst du die wichtigen Begriffe zum Schauplatz Einkaufszentrum.</p>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Spielart">
@@ -297,21 +296,14 @@ details p { margin: 8px 0 2px; }
   </nav>
 
   <section class="einst" aria-label="Einstellungen">
-    <div class="feld">
-      <span class="lbl" id="lbl-set">Begriffe</span>
-      <div class="seg" role="group" aria-labelledby="lbl-set" id="seg-set">
-        <button data-wert="pruefung">Prüfung (Nr. 1 bis 12)</button>
-        <button data-wert="erweiterung">Erweiterung (Nr. 13 bis 24)</button>
-        <button data-wert="alle">Alle 24</button>
-      </div>
-    </div>
     <div class="feld" id="feld-anzahl">
       <span class="lbl" id="lbl-anzahl">Paare</span>
       <div class="seg" role="group" aria-labelledby="lbl-anzahl" id="seg-anzahl">
         <button data-wert="6">6</button>
         <button data-wert="8">8</button>
         <button data-wert="12">12</button>
-        <button data-wert="0">alle</button>
+        <button data-wert="20">20</button>
+        <button data-wert="0" id="anzahl-alle">alle</button>
       </div>
     </div>
     <button class="knopf" id="neu">Neu mischen</button>
@@ -319,7 +311,7 @@ details p { margin: 8px 0 2px; }
 
   <main id="panel" role="tabpanel"></main>
 
-  <p class="fuss">Die Nummer unten rechts zeigt, was zusammengehört. Karten mit <span class="stern">★</span> kommen in Teil 1 der Prüfung vor. Nr. 1 bis 12 stammen aus dem Lernset, Nr. 13 bis 24 erweitern den Schauplatz Einkaufszentrum.</p>
+  <p class="fuss">Die Nummer unten rechts auf der Karte zeigt, was zusammengehört. Die Begriffe sind alphabetisch nummeriert.</p>
 </div>
 
 <dialog id="dlg" aria-labelledby="dlg-titel">
@@ -342,82 +334,133 @@ details p { margin: 8px 0 2px; }
 (function () {
   'use strict';
 
-  /* ---------- Inhalte ---------- */
+  /* ---------- Inhalte ----------
+     Ein Eintrag pro Paar: b = Begriff, e = Erklärung, bsp = Beispiel-Idee.
+     Die Liste wird alphabetisch sortiert und durchnummeriert. */
   var PAARE = [
-    { n: 1, set: 'pruefung', stern: true, b: 'Tierwohl',
+    { b: 'Tierwohl',
       e: 'Einem Tier geht es gut: Es ist gesund, hat keine Schmerzen und kann so leben, wie es seiner Art entspricht.',
       bsp: 'Hühner aus Freilandhaltung können draussen picken, scharren und ein Sandbad nehmen.' },
-    { n: 2, set: 'pruefung', stern: true, b: 'Verantwortung',
+    { b: 'Verantwortung',
       e: 'Für die Folgen des eigenen Handelns einstehen, auch gegenüber anderen Menschen und Tieren.',
       bsp: 'Ich habe im Laden aus Versehen ein Glas zerbrochen und sage es dem Personal, statt wegzugehen.' },
-    { n: 3, set: 'pruefung', stern: true, b: 'Genuss',
+    { b: 'Genuss',
       e: 'Etwas mit Freude und mit allen Sinnen erleben, zum Beispiel ein feines Essen.',
       bsp: 'Nach dem Einkaufen mit Freunden ein frisches Glacé essen und jeden Löffel geniessen.' },
-    { n: 4, set: 'pruefung', stern: true, b: 'Vegetarismus',
+    { b: 'Vegetarismus',
       e: 'Ernährung ohne Fleisch und ohne Fisch.',
       bsp: 'Im Food Court bestelle ich eine Gemüselasagne. Käse und Eier esse ich trotzdem.' },
-    { n: 5, set: 'pruefung', b: 'vegan',
+    { b: 'vegan',
       e: 'Ganz ohne tierische Produkte leben und essen, also auch ohne Milch, Eier und Honig.',
       bsp: 'Ein Linsencurry mit Reis, dazu ein Kakao mit Hafermilch statt Kuhmilch.' },
-    { n: 6, set: 'pruefung', b: 'Bedürfnis',
+    { b: 'Bedürfnis',
       e: 'Etwas, das ein Mensch zum Leben braucht, zum Beispiel Essen, Wasser oder ein Dach über dem Kopf.',
       bsp: 'Im Winter brauche ich eine warme Jacke, sonst friere ich.' },
-    { n: 7, set: 'pruefung', b: 'Wunsch',
+    { b: 'Wunsch',
       e: 'Etwas, das man gerne hätte, aber nicht unbedingt zum Leben braucht.',
       bsp: 'Ich hätte gerne die neusten Markenschuhe, obwohl meine alten noch gut sind.' },
-    { n: 8, set: 'pruefung', b: 'Wert',
+    { b: 'Wert',
       e: 'Etwas, das uns wichtig ist und woran wir unser Handeln messen, zum Beispiel Fairness oder Freiheit.',
       bsp: 'Ehrlichkeit: Ich sage an der Kasse, dass ich zu viel Rückgeld bekommen habe.' },
-    { n: 9, set: 'pruefung', b: 'Wertkonflikt',
+    { b: 'Wertkonflikt',
       e: 'Zwei Dinge, die uns wichtig sind, stehen gegeneinander. Man kann nicht beide ganz erfüllen.',
       bsp: 'Mir ist Tierwohl wichtig, aber der günstige Chicken-Burger schmeckt mir sehr gut (Genuss).' },
-    { n: 10, set: 'pruefung', b: 'Konsum',
+    { b: 'Konsum',
       e: 'Waren und Dienstleistungen kaufen und verbrauchen.',
       bsp: 'Ich kaufe im Einkaufszentrum ein T-Shirt und lasse danach beim Coiffeur die Haare schneiden.' },
-    { n: 11, set: 'pruefung', b: 'philosophische Frage',
+    { b: 'philosophische Frage',
       e: 'Eine Frage, die man nicht mit Ja oder Nein und nicht durch Nachschauen beantworten kann.',
       bsp: '«Macht Einkaufen glücklich?» oder «Dürfen wir Tiere essen?»' },
-    { n: 12, set: 'pruefung', b: 'Gegenargument',
+    { b: 'Gegenargument',
       e: 'Ein Grund, der gegen einen Vorschlag oder eine Meinung spricht.',
       bsp: 'Meinung: «Billige Kleider sind super.» Gegenargument: «Die Näherinnen verdienen dafür fast nichts.»' },
-
-    { n: 13, set: 'erweiterung', b: 'Nachhaltigkeit',
-      e: 'So leben und einkaufen, dass die Natur geschont wird und auch Menschen in Zukunft noch gut leben können.',
-      bsp: 'Ich lasse meine Jacke mit dem kaputten Reissverschluss flicken, statt eine neue zu kaufen.' },
-    { n: 14, set: 'erweiterung', b: 'fairer Handel',
-      e: 'Die Menschen, die ein Produkt herstellen, bekommen einen fairen Preis oder Lohn und arbeiten unter guten Bedingungen.',
-      bsp: 'Bei Schokolade mit Fairtrade-Zeichen bekommen die Kakaobauern einen besseren Preis.' },
-    { n: 15, set: 'erweiterung', b: 'Label',
-      e: 'Ein Zeichen auf der Verpackung, das zeigt, dass ein Produkt bestimmte Regeln erfüllt.',
-      bsp: 'Das Bio-Zeichen auf dem Joghurt oder das Fairtrade-Zeichen auf den Bananen.' },
-    { n: 16, set: 'erweiterung', b: 'Werbung',
-      e: 'Bilder, Filme oder Texte, die uns dazu bringen sollen, etwas zu kaufen.',
-      bsp: 'Ein grosses Plakat im Einkaufszentrum zeigt einen Star mit neuen Kopfhörern.' },
-    { n: 17, set: 'erweiterung', b: 'Gerechtigkeit',
-      e: 'Alle werden fair behandelt, und niemand wird ohne guten Grund benachteiligt.',
+    { b: 'Gemeinschaft',
+      e: 'Menschen gehören zusammen, unternehmen etwas miteinander und halten zusammen.',
+      bsp: 'Nach dem Ausflug sitzt die ganze Klasse im Food Court zusammen und isst gemeinsam.' },
+    { b: 'Fairness',
+      e: 'Sich an die Regeln halten und so handeln, dass niemand einen unfairen Vorteil hat.',
+      bsp: 'Beim Wettbewerb im Einkaufszentrum mache ich nur einmal mit, so wie es die Regeln sagen.' },
+    { b: 'Gerechtigkeit',
+      e: 'Alle bekommen, was ihnen zusteht, und niemand wird ohne guten Grund benachteiligt.',
       bsp: 'Alle in der Gruppe bezahlen für die Pizza gleich viel, weil alle gleich viel gegessen haben.' },
-    { n: 18, set: 'erweiterung', b: 'Freiheit',
+    { b: 'Freiheit',
       e: 'Selbst entscheiden können, was man tut, ohne dazu gezwungen zu werden.',
       bsp: 'Ich entscheide selbst, wofür ich mein Taschengeld ausgebe.' },
-    { n: 19, set: 'erweiterung', b: 'Massentierhaltung',
-      e: 'Sehr viele Tiere leben auf engem Raum, damit Fleisch, Milch und Eier billig hergestellt werden können.',
-      bsp: 'Tausende Masthühner in einer Halle, in der sie sich kaum bewegen können.' },
-    { n: 20, set: 'erweiterung', b: 'Argument',
+    { b: 'Gesundheit',
+      e: 'Dem Körper und der Seele geht es gut. Man ist nicht krank und fühlt sich wohl.',
+      bsp: 'Ich nehme als Znüni einen Apfel statt Chips und trinke Wasser statt Süssgetränk.' },
+    { b: 'Tradition',
+      e: 'Ein Brauch, den Menschen schon lange pflegen und an die Jüngeren weitergeben.',
+      bsp: 'Am 6. Dezember backen wir in der Familie jedes Jahr Grittibänze.' },
+    { b: 'Religion',
+      e: 'Ein Glaube an Gott, an Götter oder an etwas Heiliges, mit eigenen Regeln, Festen und Gebeten.',
+      bsp: 'Viele Musliminnen und Muslime fasten im Ramadan. Viele Christinnen und Christen feiern Weihnachten.' },
+    { b: 'Respekt',
+      e: 'Andere ernst nehmen und ihre Meinung, ihren Glauben und ihre Art zu leben achten, auch wenn man selbst anders denkt.',
+      bsp: 'Ich lache niemanden aus, weil er oder sie andere Kleider trägt als ich.' },
+    { b: 'Rücksicht',
+      e: 'Darauf achten, was andere brauchen, und das eigene Verhalten danach richten.',
+      bsp: 'Auf der Rolltreppe stehe ich rechts, damit andere links vorbeigehen können.' },
+    { b: 'Sparsamkeit',
+      e: 'Mit Geld und Dingen sorgfältig umgehen und nicht mehr ausgeben als nötig.',
+      bsp: 'Ich vergleiche die Preise und kaufe das günstigere Shampoo.' },
+    { b: 'Eigenverantwortung',
+      e: 'Selbst für sich sorgen und für die eigenen Entscheidungen geradestehen, ohne dass andere es für einen tun.',
+      bsp: 'Ich teile mein Taschengeld selbst ein, damit es bis Ende Monat reicht.' },
+    { b: 'Regionalität',
+      e: 'Man kauft Produkte, die in der Nähe hergestellt werden und nur einen kurzen Transportweg haben.',
+      bsp: 'Erdbeeren vom Bauernhof im Nachbardorf statt Erdbeeren aus Spanien im Winter.' },
+    { b: 'Unterstützung',
+      e: 'Jemandem helfen, damit diese Person etwas schafft oder es ihr besser geht.',
+      bsp: 'Ich kaufe beim Kuchenverkauf ein Stück, damit die Klasse Geld für die Schulreise sammeln kann.' },
+    { b: 'Nachhaltigkeit',
+      e: 'So leben und einkaufen, dass die Natur geschont wird und auch Menschen in Zukunft noch gut leben können.',
+      bsp: 'Ich lasse meine Jacke mit dem kaputten Reissverschluss flicken, statt eine neue zu kaufen.' },
+    { b: 'Ethik',
+      e: 'Das Nachdenken darüber, was gutes und richtiges Handeln ist und wie man es begründet.',
+      bsp: 'Im RKE-Unterricht diskutieren wir, ob man sehr billige Kleider kaufen darf.' },
+    { b: 'Moral',
+      e: 'Alle Regeln und Werte, nach denen die Menschen in einer Gemeinschaft tatsächlich leben.',
+      bsp: 'Bei uns gilt: Man lügt nicht und hilft, wenn jemand Hilfe braucht.' },
+    { b: 'Norm',
+      e: 'Eine Regel, die sagt, wie man sich verhalten soll.',
+      bsp: 'An der Kasse stellt man sich hinten an und drängelt nicht vor.' },
+    { b: 'Argument',
       e: 'Ein Grund, der eine Meinung oder einen Vorschlag stützt.',
       bsp: '«Ich kaufe Äpfel aus der Schweiz, weil sie einen kurzen Transportweg haben.»' },
-    { n: 21, set: 'erweiterung', b: 'regional',
-      e: 'Ein Produkt wird in der Nähe hergestellt und hat nur einen kurzen Transportweg.',
-      bsp: 'Erdbeeren vom Bauernhof im Nachbardorf statt Erdbeeren aus Spanien im Winter.' },
-    { n: 22, set: 'erweiterung', b: 'Gruppendruck',
+    { b: 'Sichtweise',
+      e: 'Wie eine Person eine Sache sieht. Das hängt davon ab, was sie erlebt hat und was ihr wichtig ist.',
+      bsp: 'Für die Verkäuferin ist der Ausverkauf viel Arbeit, für mich ist er eine Chance auf Schnäppchen.' },
+    { b: 'Kompromiss',
+      e: 'Eine Lösung, bei der alle etwas nachgeben, damit am Schluss alle einverstanden sind.',
+      bsp: 'Wir gehen zuerst in den Sportladen, den du willst, und danach in den Buchladen, den ich will.' },
+    { b: 'Mitgefühl',
+      e: 'Spüren und verstehen, wie es einem anderen Menschen oder einem Tier geht, besonders wenn es leidet.',
+      bsp: 'Meine Kollegin hat ihr Handy verloren. Ich merke, wie traurig sie ist, und tröste sie.' },
+    { b: 'fairer Handel',
+      e: 'Die Menschen, die ein Produkt herstellen, bekommen einen fairen Preis oder Lohn und arbeiten unter guten Bedingungen.',
+      bsp: 'Bei Schokolade mit Fairtrade-Zeichen bekommen die Kakaobauern einen besseren Preis.' },
+    { b: 'Label',
+      e: 'Ein Zeichen auf der Verpackung, das zeigt, dass ein Produkt bestimmte Regeln erfüllt.',
+      bsp: 'Das Bio-Zeichen auf dem Joghurt oder das Fairtrade-Zeichen auf den Bananen.' },
+    { b: 'Werbung',
+      e: 'Bilder, Filme oder Texte, die uns dazu bringen sollen, etwas zu kaufen.',
+      bsp: 'Ein grosses Plakat im Einkaufszentrum zeigt einen Star mit neuen Kopfhörern.' },
+    { b: 'Massentierhaltung',
+      e: 'Sehr viele Tiere leben auf engem Raum, damit Fleisch, Milch und Eier billig hergestellt werden können.',
+      bsp: 'Tausende Masthühner in einer Halle, in der sie sich kaum bewegen können.' },
+    { b: 'Gruppendruck',
       e: 'Man tut etwas, weil die anderen es erwarten, und nicht, weil man es selbst will.',
       bsp: 'Alle in der Clique kaufen den gleichen Hoodie, also kaufe ich ihn auch, obwohl er mir nicht gefällt.' },
-    { n: 23, set: 'erweiterung', b: 'Statussymbol',
+    { b: 'Statussymbol',
       e: 'Ein teurer Gegenstand, mit dem man zeigen will, dass man wichtig oder reich ist.',
       bsp: 'Das neuste Handy oder eine teure Markentasche, die man allen zeigt.' },
-    { n: 24, set: 'erweiterung', b: 'Norm',
-      e: 'Eine Regel, die sagt, wie man sich verhalten soll.',
-      bsp: 'An der Kasse stellt man sich hinten an und drängelt nicht vor.' }
+    { b: 'Lebensmittelverschwendung',
+      e: 'Essen, das man noch essen könnte, wird weggeworfen.',
+      bsp: 'Ich kaufe nur so viel Brot, wie wir brauchen, und friere den Rest ein, statt ihn wegzuwerfen.' }
   ];
+  PAARE.sort(function (a, b) { return a.b.localeCompare(b.b, 'de-CH', { sensitivity: 'base' }); });
+  PAARE.forEach(function (p, i) { p.n = i + 1; });
 
   /* ---------- Hilfen ---------- */
   function $(s) { return document.querySelector(s); }
@@ -446,7 +489,6 @@ details p { margin: 8px 0 2px; }
     try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
   }
   function zeigeAn(el) { if (el) el.scrollIntoView({ behavior: ruhig() ? 'auto' : 'smooth', block: 'start' }); }
-  var SETNAME = { pruefung: 'Prüfung', erweiterung: 'Erweiterung', alle: 'Alle' };
 
   function zeit(sek) {
     var m = Math.floor(sek / 60), s = sek % 60;
@@ -455,22 +497,18 @@ details p { margin: 8px 0 2px; }
 
   /* ---------- Einstellungen ---------- */
   var gespeichert = speicher.lies('einst', {}) || {};
-  var einst = { modus: 'memory', set: 'pruefung', anzahl: 8 };
-  if (['pruefung', 'erweiterung', 'alle'].indexOf(gespeichert.set) >= 0) einst.set = gespeichert.set;
-  if ([0, 6, 8, 12].indexOf(gespeichert.anzahl) >= 0) einst.anzahl = gespeichert.anzahl;
-  function sichern() { speicher.schreib('einst', { set: einst.set, anzahl: einst.anzahl }); }
+  var einst = { modus: 'memory', anzahl: 8 };
+  if ([0, 6, 8, 12, 20].indexOf(gespeichert.anzahl) >= 0) einst.anzahl = gespeichert.anzahl;
+  function sichern() { speicher.schreib('einst', { anzahl: einst.anzahl }); }
 
-  function pool() {
-    return PAARE.filter(function (p) { return einst.set === 'alle' || p.set === einst.set; });
-  }
   function auswahl() {
-    var p = mische(pool());
+    var p = mische(PAARE);
     var n = einst.anzahl === 0 ? p.length : Math.min(einst.anzahl, p.length);
     return p.slice(0, n);
   }
 
   function zeigeEinst() {
-    document.querySelectorAll('#seg-set button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.wert === einst.set)); });
+    $('#anzahl-alle').textContent = 'alle ' + PAARE.length;
     document.querySelectorAll('#seg-anzahl button').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.wert) === einst.anzahl)); });
     document.querySelectorAll('.tab').forEach(function (t) {
       var an = t.dataset.modus === einst.modus;
@@ -478,16 +516,14 @@ details p { margin: 8px 0 2px; }
       t.tabIndex = an ? 0 : -1;
     });
     $('#panel').setAttribute('aria-labelledby', 'tab-' + einst.modus);
-    $('#feld-anzahl').hidden = einst.modus === 'begriffe';
-    $('#neu').hidden = einst.modus === 'begriffe';
+    $('.einst').hidden = einst.modus === 'begriffe';
   }
 
   /* ---------- Kartenseite ---------- */
   function seite(p, art, mitNr) {
     var kopf = art === 'b' ? 'Begriff' : 'Erklärung';
-    var stern = art === 'b' && p.stern ? '<span class="stern" title="Kommt in Teil 1 der Prüfung vor" aria-label="Prüfung Teil 1">★</span>' : '';
     return '<span class="face ' + art + '" lang="de-CH">' +
-      '<span class="face-kopf">' + kopf + stern + '</span>' +
+      '<span class="face-kopf">' + kopf + '</span>' +
       '<span class="face-text">' + esc(art === 'b' ? p.b : p.e) + '</span>' +
       (mitNr ? '<span class="face-nr">' + p.n + '</span>' : '<span></span>') +
       '</span>';
@@ -676,7 +712,7 @@ details p { margin: 8px 0 2px; }
     stoppeUhr();
     zeichneStand();
     var paare = M.karten.length / 2;
-    var schluessel = 'rekord:' + einst.set + ':' + paare;
+    var schluessel = 'rekord:' + paare;
     var rekord = speicher.lies(schluessel, null);
     var neuerRekord = false;
     if ((!rekord || M.zuege < rekord.zuege || (M.zuege === rekord.zuege && M.sek < rekord.sek))) {
@@ -698,7 +734,7 @@ details p { margin: 8px 0 2px; }
     h += '<div class="zeile"><span>Züge</span><span>' + M.zuege + '</span></div>' +
       '<div class="zeile"><span>Zeit</span><span>' + zeit(M.sek) + '</span></div>';
     if (rekord) {
-      h += '<div class="zeile"><span>Bestwert (' + SETNAME[einst.set] + ', ' + paare + ' Paare)</span><span>' + rekord.zuege + ' Züge</span></div>';
+      h += '<div class="zeile"><span>Bestwert (' + paare + ' Paare)</span><span>' + rekord.zuege + ' Züge</span></div>';
       if (neuerRekord) h += '<p class="mitte"><b>Neuer Bestwert!</b></p>';
     }
     h += '<hr><p class="mitte">Danke für deinen Einkauf.<br>Bitte Begriffe nicht umtauschen.</p>' +
@@ -722,7 +758,7 @@ details p { margin: 8px 0 2px; }
     var hb = '', he = '';
     mische(paare).forEach(function (p) {
       hb += '<button class="zk b" data-art="b" data-n="' + p.n + '" lang="de-CH"><span>' + esc(p.b) +
-        (p.stern ? ' <span class="stern" aria-label="Prüfung Teil 1">★</span>' : '') + '</span><span class="nr"></span></button>';
+        '</span><span class="nr"></span></button>';
     });
     mische(paare).forEach(function (p) {
       he += '<button class="zk e" data-art="e" data-n="' + p.n + '"><span>' + esc(p.e) + '</span><span class="nr"></span></button>';
@@ -797,23 +833,17 @@ details p { margin: 8px 0 2px; }
      ========================================================= */
   var selbsttest = false;
   function begriffeZeigen() {
-    var gruppen = [
-      { set: 'pruefung', titel: 'Prüfungsbegriffe', hin: 'Nr. 1 bis 12 aus dem Lernset. Karten mit ★ kommen in Teil 1 der Prüfung vor.' },
-      { set: 'erweiterung', titel: 'Erweiterung Einkaufszentrum', hin: 'Nr. 13 bis 24: weitere Begriffe rund ums Einkaufen, Herstellen und Entscheiden.' }
-    ];
     var h = '<div class="liste-kopf"><label for="selbsttest"><input type="checkbox" id="selbsttest"' + (selbsttest ? ' checked' : '') +
       '> Selbsttest: Erklärungen verdecken</label></div>';
-    gruppen.forEach(function (g) {
-      if (einst.set !== 'alle' && einst.set !== g.set) return;
-      h += '<section class="gruppe' + (selbsttest ? ' verdeckt' : '') + '"><h2>' + g.titel + '</h2><p class="hinweis">' + g.hin + '</p>';
-      PAARE.filter(function (p) { return p.set === g.set; }).forEach(function (p) {
-        h += '<article class="eintrag"><span class="n">' + p.n + '</span>' +
-          '<span class="t" lang="de-CH">' + esc(p.b) + (p.stern ? ' <span class="stern" aria-label="Prüfung Teil 1">★</span>' : '') + '</span>' +
-          '<div class="x"><p class="erk"' + (selbsttest ? ' tabindex="0" role="button" aria-label="Erklärung zu ' + esc(p.b) + ' aufdecken"' : '') + '><span>' + esc(p.e) + '</span></p>' +
-          '<p class="bsp"><b>Beispiel:</b> ' + esc(p.bsp) + '</p></div></article>';
-      });
-      h += '</section>';
+    h += '<section class="gruppe' + (selbsttest ? ' verdeckt' : '') + '"><h2>Alle ' + PAARE.length + ' Begriffe</h2>' +
+      '<p class="hinweis">Alphabetisch geordnet. Lies die Erklärung und das Beispiel. Überleg dir dann ein eigenes Beispiel.</p>';
+    PAARE.forEach(function (p) {
+      h += '<article class="eintrag"><span class="n">' + p.n + '</span>' +
+        '<span class="t" lang="de-CH">' + esc(p.b) + '</span>' +
+        '<div class="x"><p class="erk"' + (selbsttest ? ' tabindex="0" role="button" aria-label="Erklärung zu ' + esc(p.b) + ' aufdecken"' : '') + '><span>' + esc(p.e) + '</span></p>' +
+        '<p class="bsp"><b>Beispiel:</b> ' + esc(p.bsp) + '</p></div></article>';
     });
+    h += '</section>';
     $('#panel').innerHTML = h;
     $('#selbsttest').addEventListener('change', function (e) { selbsttest = e.target.checked; begriffeZeigen(); });
   }
@@ -851,10 +881,6 @@ details p { margin: 8px 0 2px; }
     var i = tabs.indexOf(document.activeElement); if (i < 0) return;
     var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
     wechsle(n.dataset.modus); n.focus();
-  });
-  $('#seg-set').addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    einst.set = b.dataset.wert; sichern(); starteModus();
   });
   $('#seg-anzahl').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
