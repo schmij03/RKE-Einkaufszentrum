@@ -1,6 +1,6 @@
 # Ethik-Memory: Schauplatz Einkaufszentrum
 
-Online-Lernhilfe für Schülerinnen und Schüler der 1. Sekundarschule im Fach RKE (Religionen, Kulturen, Ethik). Sie gehört zum Lernset «Begriffe lernen für die Prüfung», Ethik, Schauplatz Einkaufszentrum, und ergänzt die gedruckten Memory-Karten.
+Online-Lernhilfe für Schülerinnen und Schüler der 1. Sekundarschule im Fach RKE (Religionen, Kulturen, Ethik). Sie gehört zum Thema Ethik, Schauplatz Einkaufszentrum, und ergänzt die gedruckten Memory-Karten.
 
 Die SuS lernen allein am Computer, iPad oder Handy. Es braucht kein Login und keine Installation.
 
@@ -16,7 +16,7 @@ Die SuS lernen allein am Computer, iPad oder Handy. Es braucht kein Login und ke
 
 ## Im Unterricht einsetzen
 
-Vorschlag für die Vorbereitung auf die Prüfung:
+Vorschlag für das Lernen der Begriffe:
 
 1. **Alle Begriffe:** Begriffe, Erklärungen und Beispiele durchlesen.
 2. **Zuordnen:** Begriffe und Erklärungen offen zuordnen. Bei jedem Paar laut ein eigenes Beispiel sagen.
@@ -25,25 +25,27 @@ Vorschlag für die Vorbereitung auf die Prüfung:
 
 Differenzieren:
 
-- Vor der Prüfung das Set **Prüfung (Nr. 1 bis 12)** wählen. Die Karten mit ★ kommen in Teil 1 vor.
-- Wer mehr Unterstützung braucht, startet mit **6 Paaren**. Wer schnell ist, nimmt **Alle 24** und die Erweiterung.
+- Wer mehr Unterstützung braucht, startet mit **6 Paaren**. Wer schnell ist, nimmt **20** oder **alle 40**.
+- Die Paare werden bei jedem Spiel neu zufällig gezogen. So kommen mit der Zeit alle Begriffe dran.
 - Den Kassenzettel am Schluss eines Memorys kann man der Lehrperson zeigen. Er listet die Paare mit und ohne Beispiel, die Züge und die Zeit.
 
 ## Inhalt
 
-- **Nr. 1 bis 12:** Prüfungsbegriffe aus dem gedruckten Lernset (Tierwohl, Verantwortung, Genuss, Vegetarismus, vegan, Bedürfnis, Wunsch, Wert, Wertkonflikt, Konsum, philosophische Frage, Gegenargument). Karten mit ★ kommen in Teil 1 der Prüfung vor.
-- **Nr. 13 bis 24:** Erweiterung zum Schauplatz Einkaufszentrum (Nachhaltigkeit, fairer Handel, Label, Werbung, Gerechtigkeit, Freiheit, Massentierhaltung, Argument, regional, Gruppendruck, Statussymbol, Norm).
-- Zu jedem Begriff gibt es eine Beispiel-Idee.
+40 Begriffe, alphabetisch geordnet und durchnummeriert. Die App unterscheidet nicht zwischen Prüfungsbegriffen und weiteren Begriffen, damit die SuS alles lernen und nicht nur, was an der Prüfung vorkommt.
+
+Argument, Bedürfnis, Eigenverantwortung, Ethik, fairer Handel, Fairness, Freiheit, Gegenargument, Gemeinschaft, Genuss, Gerechtigkeit, Gesundheit, Gruppendruck, Kompromiss, Konsum, Label, Lebensmittelverschwendung, Massentierhaltung, Mitgefühl, Moral, Nachhaltigkeit, Norm, philosophische Frage, Regionalität, Religion, Respekt, Rücksicht, Sichtweise, Sparsamkeit, Statussymbol, Tierwohl, Tradition, Unterstützung, vegan, Vegetarismus, Verantwortung, Werbung, Wert, Wertkonflikt, Wunsch.
+
+Für Lehrpersonen: Enthalten sind alle Begriffe des gedruckten Lernsets und alle Begriffe der Prüfungen «Menü fürs Klassenlager» (A1e, A1f, B1f), auch alle Werte aus deren Wortlisten. Die Erklärungen der zwölf Lernset-Begriffe stimmen wörtlich mit den gedruckten Karten überein. Zu jedem Begriff gibt es eine Beispiel-Idee aus dem Alltag.
 
 ## Spielarten
 
 Alle Spielarten sind für eine Person gedacht.
 
-- **Memory:** Karten verdeckt aufdecken und Begriff und Erklärung finden. Nach jedem gefundenen Paar sagt man laut ein eigenes Beispiel und tippt dann auf «Beispiel gesagt» oder «Weiter ohne Beispiel». Eine Beispiel-Idee lässt sich bei Bedarf aufklappen. Nach einem Fehlversuch öffnet der nächste Tipp direkt eine neue Karte. Am Schluss gibt es einen Kassenzettel mit allen Paaren (mit oder ohne Beispiel), Zügen, Zeit und Bestwert. Der Bestwert gilt je Set und Anzahl Paare.
+- **Memory:** Karten verdeckt aufdecken und Begriff und Erklärung finden. Nach jedem gefundenen Paar sagt man laut ein eigenes Beispiel und tippt dann auf «Beispiel gesagt» oder «Weiter ohne Beispiel». Eine Beispiel-Idee lässt sich bei Bedarf aufklappen. Nach einem Fehlversuch öffnet der nächste Tipp direkt eine neue Karte. Am Schluss gibt es einen Kassenzettel mit allen Paaren (mit oder ohne Beispiel), Zügen, Zeit und Bestwert. Der Bestwert gilt je Anzahl Paare.
 - **Zuordnen:** Begriffe und Erklärungen liegen offen. Begriff antippen, dann die passende Erklärung (oder umgekehrt). Fehler werden gezählt.
 - **Alle Begriffe:** Übersicht mit Erklärung und Beispiel, mit Selbsttest-Modus (Erklärungen verdeckt, einzeln aufdecken).
 
-Wählbar: Prüfung, Erweiterung oder alle 24 Begriffe sowie 6, 8, 12 oder alle Paare.
+Wählbar in Memory und Zuordnen: 6, 8, 12, 20 oder alle 40 Paare.
 
 ## Datenschutz
 
@@ -70,14 +72,11 @@ Alle Begriffe stehen in `index.html` im Array `PAARE`. Jeder Eintrag hat diese F
 
 | Feld | Bedeutung |
 | --- | --- |
-| `n` | Nummer des Paars (unten rechts auf der Karte) |
-| `set` | `pruefung` oder `erweiterung` |
-| `stern` | `true`, wenn der Begriff in Teil 1 der Prüfung vorkommt |
 | `b` | Begriff (grüne Karte) |
 | `e` | Erklärung (gelbe Karte) |
 | `bsp` | Beispiel-Idee |
 
-Jede Nummer `n` darf nur einmal vorkommen. Die Begriffe Nr. 1 bis 12 entsprechen dem gedruckten Lernset und sollten mit ihm übereinstimmen.
+Die Reihenfolge im Array spielt keine Rolle. Die App sortiert die Begriffe alphabetisch und nummeriert sie selbst. Ein neuer Begriff braucht also nur einen neuen Eintrag. Jeder Begriff darf nur einmal vorkommen. Die zwölf Begriffe aus dem gedruckten Lernset sollten mit den Karten übereinstimmen.
 
 ## Technik
 
