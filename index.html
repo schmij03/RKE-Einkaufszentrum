@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- ARTIFACT-START -->
+<title>Ethik-Memory Einkaufszentrum</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<style>
+/* Layout: Kopf wie ein Wegweiser im Einkaufszentrum, darunter Einstellungen und das Spielfeld.
+   Farben wie die gedruckten Karten: Begriffe gruen, Erklaerungen gelb, Rueckseite petrol. */
+:root {
+  --bg: #eef5f3;
+  --surface: #ffffff;
+  --ink: #12302b;
+  --muted: #56706a;
+  --line: #cfe0db;
+  --teal: #0f766e;
+  --teal-ink: #ffffff;
+  --begriff-bg: #e3f3ee;
+  --begriff-rand: #0f766e;
+  --begriff-label: #0f766e;
+  --erkl-bg: #fff3d1;
+  --erkl-rand: #e3a40c;
+  --erkl-label: #94600a;
+  --rueck: #10736b;
+  --rueck-ink: #ffffff;
+  --stern: #eab308;
+  --ok: #15803d;
+  --fehler: #c2410c;
+  --p1: #0f766e;
+  --p2: #b45309;
+  --p3: #7c3aed;
+  --p4: #be185d;
+  --schatten: 0 1px 2px rgba(18, 48, 43, .08), 0 4px 14px rgba(18, 48, 43, .06);
+  --f-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --f-text: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1816; --surface: #14221f; --ink: #e3f0ec; --muted: #9bb3ad; --line: #27403a;
+    --teal: #2fb5a5; --teal-ink: #062521;
+    --begriff-bg: #133630; --begriff-rand: #2fb5a5; --begriff-label: #5fd3c4;
+    --erkl-bg: #362b0f; --erkl-rand: #d69e14; --erkl-label: #f3c44f;
+    --rueck: #0f6a62; --rueck-ink: #e8fffb; --stern: #facc15; --ok: #4ade80; --fehler: #fb923c;
+    --p1: #2fb5a5; --p2: #f59e0b; --p3: #a78bfa; --p4: #f472b6;
+    --schatten: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 14px rgba(0, 0, 0, .25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1816; --surface: #14221f; --ink: #e3f0ec; --muted: #9bb3ad; --line: #27403a;
+  --teal: #2fb5a5; --teal-ink: #062521;
+  --begriff-bg: #133630; --begriff-rand: #2fb5a5; --begriff-label: #5fd3c4;
+  --erkl-bg: #362b0f; --erkl-rand: #d69e14; --erkl-label: #f3c44f;
+  --rueck: #0f6a62; --rueck-ink: #e8fffb; --stern: #facc15; --ok: #4ade80; --fehler: #fb923c;
+  --p1: #2fb5a5; --p2: #f59e0b; --p3: #a78bfa; --p4: #f472b6;
+  --schatten: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 14px rgba(0, 0, 0, .25);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-text);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 18px;
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--erkl-rand); outline-offset: 2px; }
+
+/* Kopf */
+.kopf { display: grid; gap: 10px; }
+.wegweiser {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+}
+.wegweiser .schild {
+  background: var(--teal); color: var(--teal-ink); border-radius: 6px; padding: 3px 8px;
+}
+h1 {
+  font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 6vw, 3.1rem);
+  line-height: 1.02; margin: 0; letter-spacing: -.02em; text-wrap: balance;
+}
+h1 .gelb { color: var(--erkl-label); }
+.intro { margin: 0; max-width: 68ch; color: var(--muted); }
+.intro b { color: var(--ink); }
+
+/* Tabs */
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 2px solid var(--line); }
+.tab {
+  border: 0; background: none; padding: 10px 14px 9px; border-radius: 10px 10px 0 0;
+  font-weight: 700; color: var(--muted); margin-bottom: -2px; border-bottom: 3px solid transparent;
+}
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--teal); background: var(--surface); }
+
+/* Einstellungen */
+.einst {
+  display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px;
+}
+.feld { display: grid; gap: 6px; min-width: 0; }
+.feld > .lbl { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; }
+.seg button {
+  border: 1.5px solid var(--line); background: var(--bg); border-radius: 999px; padding: 6px 12px;
+  font-size: .92rem; font-weight: 700; color: var(--muted);
+}
+.seg button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: var(--teal-ink); }
+.knopf {
+  border: 0; background: var(--teal); color: var(--teal-ink); font-weight: 700;
+  border-radius: 10px; padding: 9px 16px; box-shadow: var(--schatten);
+}
+.knopf.sek { background: var(--bg); color: var(--ink); border: 1.5px solid var(--line); box-shadow: none; }
+.knopf.gelb { background: var(--erkl-rand); color: #1d1503; }
+.einst .knopf { margin-left: auto; }
+.namen { display: flex; flex-wrap: wrap; gap: 8px; flex-basis: 100%; }
+.namen label { display: flex; align-items: center; gap: 6px; font-size: .9rem; }
+.namen .punkt { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.namen input {
+  width: 9.5em; max-width: 100%; border: 1.5px solid var(--line); border-radius: 8px; padding: 5px 8px; background: var(--bg);
+}
+
+/* Spielstand */
+.stand { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.spieler {
+  display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 999px;
+  background: var(--surface); border: 2px solid var(--line); font-weight: 700;
+}
+.spieler .punkt { width: 14px; height: 14px; border-radius: 50%; }
+.spieler .pkt { font-variant-numeric: tabular-nums; font-size: 1.1rem; }
+.spieler.aktiv { border-color: currentColor; box-shadow: var(--schatten); }
+.spieler .zug { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
+.zahlen { margin-left: auto; display: flex; gap: 16px; font-variant-numeric: tabular-nums; color: var(--muted); font-size: .95rem; }
+.zahlen b { color: var(--ink); }
+.status { margin: 0; min-height: 1.5em; font-weight: 700; }
+
+/* Karten allgemein */
+.legende { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .85rem; color: var(--muted); }
+.legende span { display: inline-flex; gap: 6px; align-items: center; }
+.mini { width: 14px; height: 14px; border-radius: 4px; border: 2px solid; display: inline-block; }
+.mini.b { background: var(--begriff-bg); border-color: var(--begriff-rand); }
+.mini.e { background: var(--erkl-bg); border-color: var(--erkl-rand); }
+.stern { color: var(--stern); font-size: 1.05em; line-height: 1; }
+
+.face {
+  position: absolute; inset: 0; border-radius: 12px; border: 2px solid; padding: 8px 9px;
+  display: grid; grid-template-rows: auto 1fr auto; container-type: inline-size; overflow: hidden;
+}
+.face.b { background: var(--begriff-bg); border-color: var(--begriff-rand); }
+.face.e { background: var(--erkl-bg); border-color: var(--erkl-rand); }
+.face-kopf {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: .62rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+}
+.face.b .face-kopf { color: var(--begriff-label); }
+.face.e .face-kopf { color: var(--erkl-label); }
+.face-text {
+  align-self: center; text-align: center; hyphens: auto; overflow-wrap: break-word; color: var(--ink);
+}
+.face.b .face-text { font-family: var(--f-display); font-weight: 800; font-size: clamp(.85rem, 12.5cqi, 1.45rem); line-height: 1.1; }
+.face.e .face-text { font-size: clamp(.68rem, 8.6cqi, .98rem); line-height: 1.25; }
+.face-nr { justify-self: end; font-size: .68rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.face.b .face-nr { color: var(--begriff-label); }
+.face.e .face-nr { color: var(--erkl-label); }
+
+/* Memory-Feld */
+.feldraster {
+  display: grid; gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+}
+.mk {
+  position: relative; aspect-ratio: 3 / 4; max-width: 100%; border: 0; padding: 0; background: none;
+  perspective: 900px; border-radius: 12px;
+}
+.mk-inner {
+  position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .42s cubic-bezier(.3, .7, .3, 1);
+}
+.mk.offen .mk-inner, .mk.weg .mk-inner { transform: rotateY(180deg); }
+.mk .face, .mk-rueck { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.mk .face { transform: rotateY(180deg); }
+.mk-rueck {
+  position: absolute; inset: 0; border-radius: 12px; background: var(--rueck); color: var(--rueck-ink);
+  display: grid; place-content: center; justify-items: center; gap: 4px; box-shadow: var(--schatten);
+  background-image: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, .14) 0 28%, transparent 29%);
+}
+.mk-rueck .fz { font-family: var(--f-display); font-weight: 800; font-size: 2.3rem; line-height: 1; }
+.mk-rueck small { font-size: .6rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.mk:not(.offen):not(.weg):hover .mk-rueck { filter: brightness(1.08); }
+.mk.weg .face { opacity: .55; }
+.mk.weg .face[data-wer]::after {
+  content: attr(data-wer); position: absolute; bottom: 6px; left: 6px; max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: .62rem; font-weight: 700; color: #fff; background: var(--wer, var(--teal)); border-radius: 999px; padding: 1px 7px;
+}
+.mk.falsch .face { animation: wackeln .4s; border-color: var(--fehler); }
+@keyframes wackeln { 0%,100% { translate: 0 } 25% { translate: -4px 0 } 75% { translate: 4px 0 } }
+
+/* Dialog */
+dialog {
+  border: 0; border-radius: 18px; padding: 0; width: min(520px, calc(100vw - 32px));
+  background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+}
+dialog::backdrop { background: rgba(6, 24, 21, .55); }
+.dlg { padding: 20px; display: grid; gap: 14px; }
+.dlg .eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.dlg h2 { font-family: var(--f-display); font-size: 1.6rem; margin: 0; line-height: 1.1; }
+.paar { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 10px; }
+.paar .face { position: relative; inset: auto; min-height: 150px; }
+.aufgabe { margin: 0; font-size: 1.08rem; }
+.aufgabe b { font-family: var(--f-display); }
+details { border: 1.5px dashed var(--line); border-radius: 10px; padding: 8px 12px; }
+summary { font-weight: 700; cursor: pointer; color: var(--muted); }
+details p { margin: 8px 0 2px; }
+.knopfreihe { display: flex; flex-wrap: wrap; gap: 8px; }
+.knopfreihe .knopf { flex: 1 1 200px; padding: 12px 14px; }
+
+/* Kassenzettel */
+.bon {
+  justify-self: center; width: min(440px, 100%); background: #fffdf7; color: #222;
+  font-family: var(--f-mono); font-size: .86rem; padding: 22px 20px 26px; box-shadow: var(--schatten);
+  -webkit-mask: radial-gradient(circle 6px at 50% 100%, transparent 98%, #000) 0 0 / 14px 100% repeat-x;
+          mask: radial-gradient(circle 6px at 50% 100%, transparent 98%, #000) 0 0 / 14px 100% repeat-x;
+}
+.bon h3 { text-align: center; margin: 0 0 2px; font-size: 1rem; letter-spacing: .1em; }
+.bon .mitte { text-align: center; margin: 0; color: #666; }
+.bon hr { border: 0; border-top: 1.5px dashed #999; margin: 12px 0; }
+.bon .zeile { display: flex; gap: 6px; }
+.bon .zeile span:first-child { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: clip; }
+.bon .zeile span:first-child::after { content: " ................................................"; color: #aaa; }
+.bon .zeile .ohne { color: #b45309; }
+.bon .summe { font-weight: 700; font-size: .95rem; }
+.bon .knopfreihe { margin-top: 16px; font-family: var(--f-text); }
+
+/* Zuordnen */
+.zuord { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; align-items: start; }
+.spalte { display: grid; gap: 8px; min-width: 0; }
+.spalte h3 { margin: 0; font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.zk {
+  position: relative; border: 2px solid; border-radius: 12px; padding: 9px 11px; text-align: left;
+  display: flex; gap: 8px; align-items: center; justify-content: space-between; min-height: 52px; min-width: 0;
+}
+.zk.b { background: var(--begriff-bg); border-color: var(--begriff-rand); font-family: var(--f-display); font-weight: 800; font-size: 1.05rem; hyphens: auto; overflow-wrap: anywhere; }
+.zk.e { background: var(--erkl-bg); border-color: var(--erkl-rand); font-size: .93rem; line-height: 1.3; }
+.zk .nr { font-family: var(--f-text); font-size: .72rem; font-weight: 700; flex: none; color: var(--muted); }
+.zk.sel { box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px var(--teal); }
+.zk.ok { opacity: .55; border-style: dashed; cursor: default; }
+.zk.ok .nr { color: var(--ok); }
+.zk.falsch { animation: wackeln .4s; border-color: var(--fehler); }
+
+/* Uebersicht */
+.liste-kopf { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.liste-kopf label { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; }
+.liste-kopf input { width: 18px; height: 18px; accent-color: var(--teal); }
+.gruppe { display: grid; gap: 10px; }
+.gruppe h2 { font-family: var(--f-display); font-size: 1.35rem; margin: 10px 0 0; }
+.gruppe .hinweis { margin: 0; color: var(--muted); font-size: .92rem; }
+.eintrag {
+  display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) minmax(0, 2fr); gap: 4px 14px; align-items: start;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+}
+.eintrag .n { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); padding-top: 2px; }
+.eintrag .t { font-family: var(--f-display); font-weight: 800; font-size: 1.15rem; line-height: 1.2; overflow-wrap: anywhere; }
+.eintrag .x { display: grid; gap: 6px; min-width: 0; }
+.eintrag .erk { margin: 0; padding: 6px 10px; border-radius: 8px; background: var(--erkl-bg); border-left: 4px solid var(--erkl-rand); }
+.eintrag .bsp { margin: 0; font-size: .92rem; color: var(--muted); }
+.eintrag .bsp b { color: var(--ink); }
+.verdeckt .eintrag:not(.auf) .erk { background: repeating-linear-gradient(-45deg, var(--erkl-bg) 0 8px, var(--line) 8px 10px); cursor: pointer; user-select: none; }
+.verdeckt .eintrag:not(.auf) .erk::before { content: "Tippen zum Aufdecken"; color: var(--erkl-label); font-size: .85rem; font-weight: 700; }
+.verdeckt .eintrag:not(.auf) .erk span, .verdeckt .eintrag:not(.auf) .bsp { display: none; }
+
+.fuss { color: var(--muted); font-size: .82rem; border-top: 1px solid var(--line); padding-top: 12px; }
+
+@media (max-width: 560px) {
+  .eintrag { grid-template-columns: 2rem minmax(0, 1fr); }
+  .eintrag .x { grid-column: 1 / -1; }
+  .zahlen { margin-left: 0; width: 100%; }
+  .einst .knopf { margin-left: 0; }
+  .paar { grid-template-columns: 1fr; }
+  .paar .face { min-height: 110px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-inner { transition: none; }
+  .mk.falsch .face, .zk.falsch { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="kopf">
+    <div class="wegweiser"><span class="schild">Ethik</span> Schauplatz Einkaufszentrum · Begriffe für die Prüfung</div>
+    <h1>Ethik-<span class="gelb">Memory</span></h1>
+    <p class="intro"><b>Allein:</b> Ordne die grünen Begriffe den gelben Erklärungen zu und sag zu jedem Begriff laut ein eigenes Beispiel. <b>Zu zweit oder zu viert:</b> Memory spielen. Ein Paar zählt nur mit Beispiel.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Spielart">
+    <button class="tab" role="tab" id="tab-memory" data-modus="memory" aria-controls="panel">Memory</button>
+    <button class="tab" role="tab" id="tab-zuordnen" data-modus="zuordnen" aria-controls="panel">Zuordnen</button>
+    <button class="tab" role="tab" id="tab-begriffe" data-modus="begriffe" aria-controls="panel">Alle Begriffe</button>
+  </nav>
+
+  <section class="einst" aria-label="Einstellungen">
+    <div class="feld">
+      <span class="lbl" id="lbl-set">Begriffe</span>
+      <div class="seg" role="group" aria-labelledby="lbl-set" id="seg-set">
+        <button data-wert="pruefung">Prüfung (Nr. 1 bis 12)</button>
+        <button data-wert="erweiterung">Erweiterung (Nr. 13 bis 24)</button>
+        <button data-wert="alle">Alle 24</button>
+      </div>
+    </div>
+    <div class="feld" id="feld-anzahl">
+      <span class="lbl" id="lbl-anzahl">Paare</span>
+      <div class="seg" role="group" aria-labelledby="lbl-anzahl" id="seg-anzahl">
+        <button data-wert="6">6</button>
+        <button data-wert="8">8</button>
+        <button data-wert="12">12</button>
+        <button data-wert="0">alle</button>
+      </div>
+    </div>
+    <div class="feld" id="feld-spieler">
+      <span class="lbl" id="lbl-spieler">Spielende</span>
+      <div class="seg" role="group" aria-labelledby="lbl-spieler" id="seg-spieler">
+        <button data-wert="1">allein</button>
+        <button data-wert="2">2</button>
+        <button data-wert="3">3</button>
+        <button data-wert="4">4</button>
+      </div>
+    </div>
+    <button class="knopf" id="neu">Neu mischen</button>
+    <div class="namen" id="namen"></div>
+  </section>
+
+  <main id="panel" role="tabpanel"></main>
+
+  <p class="fuss">Die Nummer unten rechts zeigt, was zusammengehört. Karten mit <span class="stern">★</span> kommen in Teil 1 der Prüfung vor. Nr. 1 bis 12 stammen aus dem Lernset, Nr. 13 bis 24 erweitern den Schauplatz Einkaufszentrum.</p>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-titel">
+  <div class="dlg">
+    <div>
+      <div class="eyebrow" id="dlg-wer"></div>
+      <h2 id="dlg-titel">Paar gefunden!</h2>
+    </div>
+    <div class="paar" id="dlg-paar"></div>
+    <p class="aufgabe" id="dlg-aufgabe"></p>
+    <details id="dlg-idee"><summary>Beispiel-Idee anzeigen</summary><p id="dlg-bsp"></p></details>
+    <div class="knopfreihe">
+      <button class="knopf" id="dlg-ja"></button>
+      <button class="knopf sek" id="dlg-nein"></button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Inhalte ---------- */
+  var PAARE = [
+    { n: 1, set: 'pruefung', stern: true, b: 'Tierwohl',
+      e: 'Einem Tier geht es gut: Es ist gesund, hat keine Schmerzen und kann so leben, wie es seiner Art entspricht.',
+      bsp: 'Hühner aus Freilandhaltung können draussen picken, scharren und sich im Sand baden.' },
+    { n: 2, set: 'pruefung', stern: true, b: 'Verantwortung',
+      e: 'Für die Folgen des eigenen Handelns einstehen, auch gegenüber anderen Menschen und Tieren.',
+      bsp: 'Ich habe im Laden aus Versehen ein Glas zerbrochen und sage es dem Personal, statt wegzugehen.' },
+    { n: 3, set: 'pruefung', stern: true, b: 'Genuss',
+      e: 'Etwas mit Freude und mit allen Sinnen erleben, zum Beispiel ein feines Essen.',
+      bsp: 'Nach dem Einkaufen mit Freunden ein frisches Glacé essen und jeden Löffel geniessen.' },
+    { n: 4, set: 'pruefung', stern: true, b: 'Vegetarismus',
+      e: 'Ernährung ohne Fleisch und ohne Fisch.',
+      bsp: 'Im Food Court bestelle ich eine Gemüselasagne. Käse und Eier esse ich trotzdem.' },
+    { n: 5, set: 'pruefung', b: 'vegan',
+      e: 'Ganz ohne tierische Produkte leben und essen, also auch ohne Milch, Eier und Honig.',
+      bsp: 'Ein Burger mit Pflanzen-Patty ohne Käse, dazu ein Kakao mit Hafermilch.' },
+    { n: 6, set: 'pruefung', b: 'Bedürfnis',
+      e: 'Etwas, das ein Mensch zum Leben braucht, zum Beispiel Essen, Wasser oder ein Dach über dem Kopf.',
+      bsp: 'Im Winter brauche ich eine warme Jacke, sonst friere ich.' },
+    { n: 7, set: 'pruefung', b: 'Wunsch',
+      e: 'Etwas, das man gerne hätte, aber nicht unbedingt zum Leben braucht.',
+      bsp: 'Ich hätte gerne die neusten Markenschuhe, obwohl meine alten noch gut sind.' },
+    { n: 8, set: 'pruefung', b: 'Wert',
+      e: 'Etwas, das uns wichtig ist und woran wir unser Handeln messen, zum Beispiel Fairness oder Freiheit.',
+      bsp: 'Ehrlichkeit: Ich sage an der Kasse, dass ich zu viel Rückgeld bekommen habe.' },
+    { n: 9, set: 'pruefung', b: 'Wertkonflikt',
+      e: 'Zwei Dinge, die uns wichtig sind, stehen gegeneinander. Man kann nicht beide ganz erfüllen.',
+      bsp: 'Mir ist Tierwohl wichtig, aber der Chicken-Burger schmeckt mir sehr (Genuss).' },
+    { n: 10, set: 'pruefung', b: 'Konsum',
+      e: 'Waren und Dienstleistungen kaufen und verbrauchen.',
+      bsp: 'Ich kaufe im Einkaufszentrum ein T-Shirt und lasse danach beim Coiffeur die Haare schneiden.' },
+    { n: 11, set: 'pruefung', b: 'philosophische Frage',
+      e: 'Eine Frage, die man nicht mit Ja oder Nein und nicht durch Nachschauen beantworten kann.',
+      bsp: '«Macht Einkaufen glücklich?» oder «Dürfen wir Tiere essen?»' },
+    { n: 12, set: 'pruefung', b: 'Gegenargument',
+      e: 'Ein Grund, der gegen einen Vorschlag oder eine Meinung spricht.',
+      bsp: 'Meinung: «Billige Kleider sind super.» Gegenargument: «Die Näherinnen verdienen dafür fast nichts.»' },
+
+    { n: 13, set: 'erweiterung', b: 'Nachhaltigkeit',
+      e: 'So leben und einkaufen, dass die Natur geschont wird und auch Menschen in Zukunft noch gut leben können.',
+      bsp: 'Ich lasse meine Jacke mit dem kaputten Reissverschluss flicken, statt eine neue zu kaufen.' },
+    { n: 14, set: 'erweiterung', b: 'fairer Handel',
+      e: 'Die Bäuerinnen und Arbeiter bekommen einen gerechten Lohn und arbeiten unter guten Bedingungen.',
+      bsp: 'Bei Schokolade mit Fairtrade-Zeichen bekommen die Kakaobauern einen besseren Preis.' },
+    { n: 15, set: 'erweiterung', b: 'Label',
+      e: 'Ein Zeichen auf der Verpackung, das zeigt, dass ein Produkt bestimmte Regeln erfüllt.',
+      bsp: 'Das Bio-Zeichen auf dem Joghurt oder das Fairtrade-Zeichen auf den Bananen.' },
+    { n: 16, set: 'erweiterung', b: 'Werbung',
+      e: 'Bilder, Filme oder Texte, die uns dazu bringen sollen, etwas zu kaufen.',
+      bsp: 'Ein grosses Plakat im Einkaufszentrum zeigt einen Star mit neuen Kopfhörern.' },
+    { n: 17, set: 'erweiterung', b: 'Gerechtigkeit',
+      e: 'Alle werden fair behandelt, und niemand wird ohne guten Grund benachteiligt.',
+      bsp: 'Alle in der Gruppe bezahlen für die Pizza gleich viel, weil alle gleich viel gegessen haben.' },
+    { n: 18, set: 'erweiterung', b: 'Freiheit',
+      e: 'Selbst entscheiden können, was man tut, ohne dazu gezwungen zu werden.',
+      bsp: 'Ich entscheide selbst, wofür ich mein Taschengeld ausgebe.' },
+    { n: 19, set: 'erweiterung', b: 'Massentierhaltung',
+      e: 'Sehr viele Tiere leben auf engem Raum, damit Fleisch, Milch und Eier billig hergestellt werden können.',
+      bsp: 'Tausende Masthühner in einer Halle, in der sie sich kaum bewegen können.' },
+    { n: 20, set: 'erweiterung', b: 'Argument',
+      e: 'Ein Grund, der eine Meinung oder einen Vorschlag stützt.',
+      bsp: '«Ich kaufe Äpfel aus der Schweiz, weil sie einen kurzen Transportweg haben.»' },
+    { n: 21, set: 'erweiterung', b: 'regional',
+      e: 'Ein Produkt wird in der Nähe hergestellt und hat nur einen kurzen Transportweg.',
+      bsp: 'Erdbeeren vom Bauernhof im Nachbardorf statt Erdbeeren aus Spanien im Winter.' },
+    { n: 22, set: 'erweiterung', b: 'Gruppendruck',
+      e: 'Man tut etwas, weil die anderen es erwarten, und nicht, weil man es selbst will.',
+      bsp: 'Alle in der Clique kaufen den gleichen Hoodie, also kaufe ich ihn auch, obwohl er mir nicht gefällt.' },
+    { n: 23, set: 'erweiterung', b: 'Statussymbol',
+      e: 'Ein teurer Gegenstand, mit dem jemand zeigen will, dass er wichtig oder reich ist.',
+      bsp: 'Das neuste Handy oder eine teure Markentasche, die man allen zeigt.' },
+    { n: 24, set: 'erweiterung', b: 'Norm',
+      e: 'Eine Regel, die sagt, wie man sich verhalten soll.',
+      bsp: 'An der Kasse stellt man sich hinten an und drängelt nicht vor.' }
+  ];
+
+  var FARBEN = ['var(--p1)', 'var(--p2)', 'var(--p3)', 'var(--p4)'];
+
+  /* ---------- Hilfen ---------- */
+  function $(s) { return document.querySelector(s); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function mische(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  var speicher = {
+    lies: function (k, d) {
+      try { var v = localStorage.getItem('ethikmemory:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; }
+    },
+    schreib: function (k, v) {
+      try { localStorage.setItem('ethikmemory:' + k, JSON.stringify(v)); } catch (e) { /* ohne Speicher weiter */ }
+    }
+  };
+  function zeit(sek) {
+    var m = Math.floor(sek / 60), s = sek % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  /* ---------- Einstellungen ---------- */
+  var gespeichert = speicher.lies('einst', {}) || {};
+  var einst = {
+    modus: 'memory', set: 'pruefung', anzahl: 8, spieler: 2,
+    namen: ['Spieler 1', 'Spieler 2', 'Spieler 3', 'Spieler 4']
+  };
+  if (['pruefung', 'erweiterung', 'alle'].indexOf(gespeichert.set) >= 0) einst.set = gespeichert.set;
+  if ([0, 6, 8, 12].indexOf(gespeichert.anzahl) >= 0) einst.anzahl = gespeichert.anzahl;
+  if ([1, 2, 3, 4].indexOf(gespeichert.spieler) >= 0) einst.spieler = gespeichert.spieler;
+  if (Array.isArray(gespeichert.namen)) {
+    for (var gi = 0; gi < 4; gi++) {
+      if (typeof gespeichert.namen[gi] === 'string' && gespeichert.namen[gi].trim()) einst.namen[gi] = gespeichert.namen[gi].slice(0, 24);
+    }
+  }
+  function sichern() { speicher.schreib('einst', { set: einst.set, anzahl: einst.anzahl, spieler: einst.spieler, namen: einst.namen }); }
+
+  function pool() {
+    return PAARE.filter(function (p) { return einst.set === 'alle' || p.set === einst.set; });
+  }
+  function auswahl() {
+    var p = mische(pool());
+    var n = einst.anzahl === 0 ? p.length : Math.min(einst.anzahl, p.length);
+    return p.slice(0, n);
+  }
+  function name(i) { return einst.namen[i] || ('Spieler ' + (i + 1)); }
+
+  function zeigeEinst() {
+    document.querySelectorAll('#seg-set button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.wert === einst.set)); });
+    document.querySelectorAll('#seg-anzahl button').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.wert) === einst.anzahl)); });
+    document.querySelectorAll('#seg-spieler button').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.wert) === einst.spieler)); });
+    document.querySelectorAll('.tab').forEach(function (t) {
+      var an = t.dataset.modus === einst.modus;
+      t.setAttribute('aria-selected', String(an));
+      t.tabIndex = an ? 0 : -1;
+    });
+    $('#panel').setAttribute('aria-labelledby', 'tab-' + einst.modus);
+    $('#feld-anzahl').hidden = einst.modus === 'begriffe';
+    $('#feld-spieler').hidden = einst.modus !== 'memory';
+    $('#neu').hidden = einst.modus === 'begriffe';
+    var namen = $('#namen');
+    namen.hidden = einst.modus !== 'memory' || einst.spieler < 2;
+    if (!namen.hidden) {
+      var h = '';
+      for (var i = 0; i < einst.spieler; i++) {
+        h += '<label for="name-' + i + '"><span class="punkt" style="background:' + FARBEN[i] + '"></span>' +
+          '<input id="name-' + i + '" data-i="' + i + '" maxlength="24" value="' + esc(name(i)) + '" aria-label="Name ' + (i + 1) + '"></label>';
+      }
+      namen.innerHTML = h;
+    }
+  }
+
+  /* ---------- Kartenseite ---------- */
+  function seite(p, art, mitNr) {
+    var kopf = art === 'b' ? 'Begriff' : 'Erklärung';
+    var stern = art === 'b' && p.stern ? '<span class="stern" title="Kommt in Teil 1 der Prüfung vor" aria-label="Prüfung Teil 1">★</span>' : '';
+    return '<span class="face ' + art + '" lang="de-CH">' +
+      '<span class="face-kopf">' + kopf + stern + '</span>' +
+      '<span class="face-text">' + esc(art === 'b' ? p.b : p.e) + '</span>' +
+      (mitNr ? '<span class="face-nr">' + p.n + '</span>' : '<span></span>') +
+      '</span>';
+  }
+
+  /* =========================================================
+     MEMORY
+     ========================================================= */
+  var M = null;
+
+  function memoryStart() {
+    stoppeUhr();
+    var karten = [];
+    auswahl().forEach(function (p) {
+      karten.push({ p: p, art: 'b', zustand: 'zu' });
+      karten.push({ p: p, art: 'e', zustand: 'zu' });
+    });
+    M = {
+      karten: mische(karten), offen: [], sperre: false, falschTimer: null,
+      zuege: 0, sek: 0, uhr: null, gestartet: false,
+      aktiv: 0, punkte: [0, 0, 0, 0], liste: [], mitBsp: 0, aktPaar: null
+    };
+    zeichneMemory();
+  }
+
+  function zeichneMemory() {
+    var paare = M.karten.length / 2;
+    var h = '<div class="stand" id="stand"></div>' +
+      '<p class="status" id="status" aria-live="polite"></p>' +
+      '<div class="legende"><span><i class="mini b"></i>Begriff</span><span><i class="mini e"></i>Erklärung</span>' +
+      '<span>' + paare + ' Paare, ' + M.karten.length + ' Karten</span></div>' +
+      '<div class="feldraster" id="raster">';
+    M.karten.forEach(function (k, i) {
+      h += '<button class="mk" data-i="' + i + '" aria-label="Verdeckte Karte ' + (i + 1) + '">' +
+        '<span class="mk-inner">' +
+        '<span class="mk-rueck" aria-hidden="true"><span class="fz">?</span><small>Ethik-Memory</small></span>' +
+        seite(k.p, k.art, true) +
+        '</span></button>';
+    });
+    h += '</div><div id="ende"></div>';
+    $('#panel').innerHTML = h;
+    zeichneStand();
+    meldung(einst.spieler > 1 ? name(0) + ' beginnt. Decke zwei Karten auf.' : 'Decke zwei Karten auf und finde Begriff und Erklärung.');
+  }
+
+  function zeichneStand() {
+    var h = '';
+    if (einst.spieler > 1) {
+      for (var i = 0; i < einst.spieler; i++) {
+        var akt = i === M.aktiv && !M.fertig;
+        h += '<div class="spieler' + (akt ? ' aktiv' : '') + '" style="color:' + FARBEN[i] + '">' +
+          '<span class="punkt" style="background:' + FARBEN[i] + '"></span>' +
+          '<span style="color:var(--ink)">' + esc(name(i)) + '</span>' +
+          '<span class="pkt" style="color:var(--ink)">' + M.punkte[i] + '</span>' +
+          (akt ? '<span class="zug">am Zug</span>' : '') + '</div>';
+      }
+    }
+    var gefunden = M.karten.filter(function (k) { return k.zustand === 'weg'; }).length / 2;
+    h += '<div class="zahlen"><span>Paare <b>' + gefunden + '/' + M.karten.length / 2 + '</b></span>' +
+      '<span>Züge <b>' + M.zuege + '</b></span><span>Zeit <b id="uhr">' + zeit(M.sek) + '</b></span></div>';
+    $('#stand').innerHTML = h;
+  }
+
+  function meldung(t) { var s = $('#status'); if (s) s.textContent = t; }
+
+  function starteUhr() {
+    if (M.gestartet) return;
+    M.gestartet = true;
+    M.uhr = setInterval(function () {
+      M.sek++;
+      var u = $('#uhr'); if (u) u.textContent = zeit(M.sek);
+    }, 1000);
+  }
+  function stoppeUhr() { if (M && M.uhr) { clearInterval(M.uhr); M.uhr = null; } }
+
+  function karteEl(i) { return document.querySelector('.mk[data-i="' + i + '"]'); }
+  function karteZeigen(i) {
+    var k = M.karten[i], el = karteEl(i);
+    el.classList.toggle('offen', k.zustand === 'offen');
+    el.classList.toggle('weg', k.zustand === 'weg');
+    el.setAttribute('aria-label', k.zustand === 'zu' ? 'Verdeckte Karte ' + (i + 1)
+      : (k.art === 'b' ? 'Begriff: ' + k.p.b : 'Erklärung: ' + k.p.e) + ', Nummer ' + k.p.n);
+  }
+
+  function zudecken() {
+    if (M.falschTimer) { clearTimeout(M.falschTimer); M.falschTimer = null; }
+    M.offen.forEach(function (j) {
+      M.karten[j].zustand = 'zu';
+      karteZeigen(j);
+      karteEl(j).classList.remove('falsch');
+    });
+    M.offen = [];
+    M.sperre = false;
+    if (einst.spieler > 1) {
+      M.aktiv = (M.aktiv + 1) % einst.spieler;
+      zeichneStand();
+      meldung(name(M.aktiv) + ' ist am Zug.');
+    } else {
+      meldung('Weiter. Decke zwei Karten auf.');
+    }
+  }
+
+  function klickKarte(i) {
+    if (!M || M.fertig) return;
+    if (M.falschTimer) { zudecken(); return; }
+    if (M.sperre) return;
+    var k = M.karten[i];
+    if (!k || k.zustand !== 'zu') return;
+    starteUhr();
+    k.zustand = 'offen';
+    M.offen.push(i);
+    karteZeigen(i);
+    if (M.offen.length < 2) return;
+
+    M.zuege++;
+    zeichneStand();
+    var a = M.karten[M.offen[0]], b = M.karten[M.offen[1]];
+    M.sperre = true;
+    if (a.p.n === b.p.n) {
+      setTimeout(function () { paarDialog(a.p); }, 550);
+    } else {
+      M.offen.forEach(function (j) { karteEl(j).classList.add('falsch'); });
+      meldung('Kein Paar. Tippe auf eine Karte oder warte kurz.');
+      M.falschTimer = setTimeout(zudecken, 1900);
+    }
+  }
+
+  var dlg = $('#dlg');
+  dlg.addEventListener('cancel', function (e) { e.preventDefault(); });
+
+  function paarDialog(p) {
+    M.aktPaar = p;
+    var mehr = einst.spieler > 1;
+    $('#dlg-wer').textContent = mehr ? name(M.aktiv) : 'Gut gemacht';
+    $('#dlg-wer').style.color = mehr ? FARBEN[M.aktiv] : '';
+    $('#dlg-paar').innerHTML = seite(p, 'b', true) + seite(p, 'e', true);
+    $('#dlg-aufgabe').innerHTML = 'Nenne laut ein <b>eigenes Beispiel</b> zu «' + esc(p.b) + '».' +
+      (mehr ? ' Die anderen entscheiden, ob es passt.' : '');
+    $('#dlg-bsp').textContent = p.bsp;
+    $('#dlg-idee').open = false;
+    $('#dlg-ja').textContent = mehr ? 'Beispiel passt: Paar zählt' : 'Beispiel gesagt';
+    $('#dlg-nein').textContent = mehr ? 'Kein Beispiel: Karten zurück' : 'Weiter ohne Beispiel';
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    $('#dlg-ja').focus();
+  }
+
+  function paarEntscheid(mitBeispiel) {
+    if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open');
+    var mehr = einst.spieler > 1;
+    var p = M.aktPaar;
+    if (mehr && !mitBeispiel) {
+      M.offen.forEach(function (j) { karteEl(j).classList.remove('falsch'); });
+      M.falschTimer = setTimeout(zudecken, 600);
+      meldung('Ohne Beispiel zählt das Paar nicht. Die Karten werden wieder verdeckt.');
+      return;
+    }
+    M.offen.forEach(function (j) {
+      M.karten[j].zustand = 'weg';
+      var el = karteEl(j);
+      if (mehr) {
+        el.querySelector('.face').setAttribute('data-wer', name(M.aktiv));
+        el.style.setProperty('--wer', FARBEN[M.aktiv]);
+      }
+      karteZeigen(j);
+      el.tabIndex = -1;
+    });
+    M.offen = [];
+    M.sperre = false;
+    if (mehr) M.punkte[M.aktiv]++;
+    if (mitBeispiel) M.mitBsp++;
+    M.liste.push({ p: p, wer: M.aktiv, bsp: mitBeispiel });
+    zeichneStand();
+    if (M.karten.every(function (k) { return k.zustand === 'weg'; })) { memoryEnde(); return; }
+    meldung(mehr ? name(M.aktiv) + ' darf nochmals.' : 'Paar gefunden. Weiter so!');
+  }
+  $('#dlg-ja').addEventListener('click', function () { paarEntscheid(true); });
+  $('#dlg-nein').addEventListener('click', function () { paarEntscheid(false); });
+
+  function memoryEnde() {
+    M.fertig = true;
+    stoppeUhr();
+    zeichneStand();
+    var mehr = einst.spieler > 1;
+    var paare = M.karten.length / 2;
+    var schluessel = 'rekord:' + einst.set + ':' + paare;
+    var rekord = speicher.lies(schluessel, null);
+    var neuerRekord = false;
+    if (!mehr && (!rekord || M.zuege < rekord.zuege || (M.zuege === rekord.zuege && M.sek < rekord.sek))) {
+      speicher.schreib(schluessel, { zuege: M.zuege, sek: M.sek });
+      neuerRekord = !!rekord;
+      rekord = { zuege: M.zuege, sek: M.sek };
+    }
+
+    var jetzt = new Date();
+    var datum = jetzt.toLocaleDateString('de-CH') + ' ' + jetzt.toLocaleTimeString('de-CH', { hour: '2-digit', minute: '2-digit' });
+    var h = '<div class="bon" role="status">' +
+      '<h3>ETHIK-MARKT</h3><p class="mitte">Schauplatz Einkaufszentrum</p><p class="mitte">' + esc(datum) + '</p><hr>';
+    M.liste.forEach(function (e) {
+      var rechts = mehr ? esc(name(e.wer)) : (e.bsp ? 'mit Bsp.' : '<span class="ohne">ohne Bsp.</span>');
+      h += '<div class="zeile"><span>' + String(e.p.n).padStart(2, '0') + ' ' + esc(e.p.b) + '</span><span>' + rechts + '</span></div>';
+    });
+    h += '<hr>';
+    if (mehr) {
+      var max = Math.max.apply(null, M.punkte.slice(0, einst.spieler));
+      var sieger = [];
+      for (var i = 0; i < einst.spieler; i++) {
+        h += '<div class="zeile summe"><span>' + esc(name(i)) + '</span><span>' + M.punkte[i] + ' Paare</span></div>';
+        if (M.punkte[i] === max) sieger.push(name(i));
+      }
+      h += '<hr><p class="mitte"><b>' + (sieger.length > 1 ? 'Unentschieden: ' + esc(sieger.join(', ')) : 'Gewonnen: ' + esc(sieger[0])) + '</b></p>';
+    } else {
+      h += '<div class="zeile summe"><span>Paare mit Beispiel</span><span>' + M.mitBsp + '/' + paare + '</span></div>';
+    }
+    h += '<div class="zeile"><span>Züge</span><span>' + M.zuege + '</span></div>' +
+      '<div class="zeile"><span>Zeit</span><span>' + zeit(M.sek) + '</span></div>';
+    if (!mehr && rekord) {
+      h += '<div class="zeile"><span>Bestwert (' + paare + ' Paare)</span><span>' + rekord.zuege + ' Züge</span></div>';
+      if (neuerRekord) h += '<p class="mitte"><b>Neuer Bestwert!</b></p>';
+    }
+    h += '<hr><p class="mitte">Danke für deinen Einkauf.<br>Bitte Begriffe nicht umtauschen.</p>' +
+      '<div class="knopfreihe"><button class="knopf" id="nochmals">Nochmals spielen</button>' +
+      '<button class="knopf sek" id="zur-liste">Begriffe ansehen</button></div></div>';
+    $('#ende').innerHTML = h;
+    meldung('Alle Paare gefunden!');
+    $('#nochmals').addEventListener('click', memoryStart);
+    $('#zur-liste').addEventListener('click', function () { wechsle('begriffe'); });
+    $('#ende').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* =========================================================
+     ZUORDNEN
+     ========================================================= */
+  var Z = null;
+
+  function zuordnenStart() {
+    var paare = auswahl();
+    Z = { paare: paare, sel: { b: null, e: null }, fehler: 0, ok: {}, sperre: false };
+    var hb = '', he = '';
+    mische(paare).forEach(function (p) {
+      hb += '<button class="zk b" data-art="b" data-n="' + p.n + '" lang="de-CH"><span>' + esc(p.b) +
+        (p.stern ? ' <span class="stern" aria-label="Prüfung Teil 1">★</span>' : '') + '</span><span class="nr"></span></button>';
+    });
+    mische(paare).forEach(function (p) {
+      he += '<button class="zk e" data-art="e" data-n="' + p.n + '"><span>' + esc(p.e) + '</span><span class="nr"></span></button>';
+    });
+    $('#panel').innerHTML =
+      '<div class="stand" id="zstand"></div>' +
+      '<p class="status" id="status" aria-live="polite">Tippe einen Begriff an und dann die passende Erklärung. Umgekehrt geht es auch.</p>' +
+      '<div class="zuord"><div class="spalte"><h3>Begriffe</h3>' + hb + '</div>' +
+      '<div class="spalte"><h3>Erklärungen</h3>' + he + '</div></div><div id="ende"></div>';
+    zStand();
+  }
+
+  function zStand() {
+    var n = Object.keys(Z.ok).length;
+    $('#zstand').innerHTML = '<div class="zahlen" style="margin-left:0"><span>Zugeordnet <b>' + n + '/' + Z.paare.length +
+      '</b></span><span>Fehler <b>' + Z.fehler + '</b></span></div>';
+  }
+
+  function zKlick(btn) {
+    if (Z.sperre) return;
+    var n = Number(btn.dataset.n), art = btn.dataset.art;
+    if (Z.ok[n]) return;
+    Z.sel[art] = Z.sel[art] === n ? null : n;
+    document.querySelectorAll('.zk[data-art="' + art + '"]').forEach(function (b) {
+      b.classList.toggle('sel', Number(b.dataset.n) === Z.sel[art]);
+    });
+    if (Z.sel.b == null || Z.sel.e == null) return;
+
+    var eb = document.querySelector('.zk.b[data-n="' + Z.sel.b + '"]');
+    var ee = document.querySelector('.zk.e[data-n="' + Z.sel.e + '"]');
+    if (Z.sel.b === Z.sel.e) {
+      Z.ok[n] = true;
+      [eb, ee].forEach(function (b) {
+        b.classList.remove('sel'); b.classList.add('ok'); b.setAttribute('aria-disabled', 'true');
+        b.querySelector('.nr').textContent = '✓ ' + n;
+      });
+      var p = PAARE.filter(function (x) { return x.n === n; })[0];
+      meldung('Richtig: ' + p.b + '. Sag jetzt laut ein eigenes Beispiel.');
+      Z.sel = { b: null, e: null };
+      zStand();
+      if (Object.keys(Z.ok).length === Z.paare.length) zEnde();
+    } else {
+      Z.fehler++;
+      zStand();
+      Z.sperre = true;
+      [eb, ee].forEach(function (b) { b.classList.add('falsch'); });
+      meldung('Passt nicht. Versuch es nochmals.');
+      setTimeout(function () {
+        [eb, ee].forEach(function (b) { b.classList.remove('falsch', 'sel'); });
+        Z.sel = { b: null, e: null };
+        Z.sperre = false;
+      }, 650);
+    }
+  }
+
+  function zEnde() {
+    var h = '<div class="bon" role="status"><h3>ALLES ZUGEORDNET</h3><p class="mitte">' + Z.paare.length + ' Paare, ' +
+      Z.fehler + ' Fehler</p><hr><p class="mitte">Jetzt umgekehrt: Lies eine Erklärung und sag den Begriff, ohne hinzuschauen.</p>' +
+      '<div class="knopfreihe"><button class="knopf" id="nochmals">Neu mischen</button>' +
+      '<button class="knopf sek" id="zum-memory">Memory spielen</button></div></div>';
+    $('#ende').innerHTML = h;
+    meldung('Super, alles zugeordnet!');
+    $('#nochmals').addEventListener('click', zuordnenStart);
+    $('#zum-memory').addEventListener('click', function () { wechsle('memory'); });
+    $('#ende').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* =========================================================
+     ALLE BEGRIFFE
+     ========================================================= */
+  var selbsttest = false;
+  function begriffeZeigen() {
+    var gruppen = [
+      { set: 'pruefung', titel: 'Prüfungsbegriffe', hin: 'Nr. 1 bis 12 aus dem Lernset. Karten mit ★ kommen in Teil 1 der Prüfung vor.' },
+      { set: 'erweiterung', titel: 'Erweiterung Einkaufszentrum', hin: 'Nr. 13 bis 24: weitere Begriffe rund ums Einkaufen, Herstellen und Entscheiden.' }
+    ];
+    var h = '<div class="liste-kopf"><label for="selbsttest"><input type="checkbox" id="selbsttest"' + (selbsttest ? ' checked' : '') +
+      '> Selbsttest: Erklärungen verdecken</label></div>';
+    gruppen.forEach(function (g) {
+      if (einst.set !== 'alle' && einst.set !== g.set) return;
+      h += '<section class="gruppe' + (selbsttest ? ' verdeckt' : '') + '"><h2>' + g.titel + '</h2><p class="hinweis">' + g.hin + '</p>';
+      PAARE.filter(function (p) { return p.set === g.set; }).forEach(function (p) {
+        h += '<article class="eintrag"><span class="n">' + p.n + '</span>' +
+          '<span class="t" lang="de-CH">' + esc(p.b) + (p.stern ? ' <span class="stern" aria-label="Prüfung Teil 1">★</span>' : '') + '</span>' +
+          '<div class="x"><p class="erk" tabindex="' + (selbsttest ? 0 : -1) + '"><span>' + esc(p.e) + '</span></p>' +
+          '<p class="bsp"><b>Beispiel:</b> ' + esc(p.bsp) + '</p></div></article>';
+      });
+      h += '</section>';
+    });
+    $('#panel').innerHTML = h;
+    $('#selbsttest').addEventListener('change', function (e) { selbsttest = e.target.checked; begriffeZeigen(); });
+  }
+
+  function aufdecken(erk) {
+    var eintrag = erk.closest('.eintrag');
+    if (eintrag) { eintrag.classList.add('auf'); erk.removeAttribute('tabindex'); }
+  }
+
+  /* =========================================================
+     Steuerung
+     ========================================================= */
+  function starteModus() {
+    zeigeEinst();
+    if (einst.modus !== 'memory') stoppeUhr();
+    if (einst.modus === 'memory') memoryStart();
+    else if (einst.modus === 'zuordnen') zuordnenStart();
+    else begriffeZeigen();
+  }
+  function wechsle(modus) {
+    einst.modus = modus;
+    if (location.hash !== '#' + modus) {
+      try { history.replaceState(null, '', '#' + modus); } catch (e) { location.hash = modus; }
+    }
+    starteModus();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelector('.tabs').addEventListener('click', function (e) {
+    var t = e.target.closest('.tab'); if (t) wechsle(t.dataset.modus);
+  });
+  document.querySelector('.tabs').addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    var i = tabs.indexOf(document.activeElement); if (i < 0) return;
+    var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    wechsle(n.dataset.modus); n.focus();
+  });
+  $('#seg-set').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    einst.set = b.dataset.wert; sichern(); starteModus();
+  });
+  $('#seg-anzahl').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    einst.anzahl = Number(b.dataset.wert); sichern(); starteModus();
+  });
+  $('#seg-spieler').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    einst.spieler = Number(b.dataset.wert); sichern(); starteModus();
+  });
+  $('#namen').addEventListener('input', function (e) {
+    var i = Number(e.target.dataset.i);
+    einst.namen[i] = e.target.value.slice(0, 24) || ('Spieler ' + (i + 1));
+    sichern();
+    if (M && einst.modus === 'memory') zeichneStand();
+  });
+  $('#neu').addEventListener('click', starteModus);
+  $('#panel').addEventListener('click', function (e) {
+    var mk = e.target.closest('.mk'); if (mk) { klickKarte(Number(mk.dataset.i)); return; }
+    var zk = e.target.closest('.zk'); if (zk) { zKlick(zk); return; }
+    var erk = e.target.closest('.verdeckt .erk'); if (erk) aufdecken(erk);
+  });
+  $('#panel').addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.verdeckt .erk')) { e.preventDefault(); aufdecken(e.target); }
+  });
+
+  function ausHash() {
+    var h = (location.hash || '').replace('#', '');
+    return ['memory', 'zuordnen', 'begriffe'].indexOf(h) >= 0 ? h : 'memory';
+  }
+  window.addEventListener('hashchange', function () {
+    var m = ausHash(); if (m !== einst.modus) { einst.modus = m; starteModus(); }
+  });
+
+  einst.modus = ausHash();
+  starteModus();
+})();
+</script>
+</body>
+</html>
