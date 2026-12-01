@@ -31,10 +31,6 @@
   --stern: #eab308;
   --ok: #15803d;
   --fehler: #c2410c;
-  --p1: #0f766e;
-  --p2: #b45309;
-  --p3: #7c3aed;
-  --p4: #be185d;
   --schatten: 0 1px 2px rgba(18, 48, 43, .08), 0 4px 14px rgba(18, 48, 43, .06);
   --f-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --f-text: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -47,7 +43,6 @@
     --begriff-bg: #133630; --begriff-rand: #2fb5a5; --begriff-label: #5fd3c4;
     --erkl-bg: #362b0f; --erkl-rand: #d69e14; --erkl-label: #f3c44f;
     --rueck: #0f6a62; --rueck-ink: #e8fffb; --stern: #facc15; --ok: #4ade80; --fehler: #fb923c;
-    --p1: #2fb5a5; --p2: #f59e0b; --p3: #a78bfa; --p4: #f472b6;
     --schatten: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 14px rgba(0, 0, 0, .25);
     color-scheme: dark;
   }
@@ -58,7 +53,6 @@
   --begriff-bg: #133630; --begriff-rand: #2fb5a5; --begriff-label: #5fd3c4;
   --erkl-bg: #362b0f; --erkl-rand: #d69e14; --erkl-label: #f3c44f;
   --rueck: #0f6a62; --rueck-ink: #e8fffb; --stern: #facc15; --ok: #4ade80; --fehler: #fb923c;
-  --p1: #2fb5a5; --p2: #f59e0b; --p3: #a78bfa; --p4: #f472b6;
   --schatten: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 14px rgba(0, 0, 0, .25);
   color-scheme: dark;
 }
@@ -82,6 +76,7 @@ body {
   display: grid;
   gap: 18px;
 }
+.wrap > * { min-width: 0; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--erkl-rand); outline-offset: 2px; }
@@ -131,24 +126,9 @@ h1 .gelb { color: var(--erkl-label); }
 .knopf.sek { background: var(--bg); color: var(--ink); border: 1.5px solid var(--line); box-shadow: none; }
 .knopf.gelb { background: var(--erkl-rand); color: #1d1503; }
 .einst .knopf { margin-left: auto; }
-.namen { display: flex; flex-wrap: wrap; gap: 8px; flex-basis: 100%; }
-.namen label { display: flex; align-items: center; gap: 6px; font-size: .9rem; }
-.namen .punkt { width: 12px; height: 12px; border-radius: 50%; flex: none; }
-.namen input {
-  width: 9.5em; max-width: 100%; border: 1.5px solid var(--line); border-radius: 8px; padding: 5px 8px; background: var(--bg);
-}
-
 /* Spielstand */
 .stand { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.spieler {
-  display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 999px;
-  background: var(--surface); border: 2px solid var(--line); font-weight: 700;
-}
-.spieler .punkt { width: 14px; height: 14px; border-radius: 50%; }
-.spieler .pkt { font-variant-numeric: tabular-nums; font-size: 1.1rem; }
-.spieler.aktiv { border-color: currentColor; box-shadow: var(--schatten); }
-.spieler .zug { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
-.zahlen { margin-left: auto; display: flex; gap: 16px; font-variant-numeric: tabular-nums; color: var(--muted); font-size: .95rem; }
+.zahlen { display: flex; gap: 16px; font-variant-numeric: tabular-nums; color: var(--muted); font-size: .95rem; }
 .zahlen b { color: var(--ink); }
 .status { margin: 0; min-height: 1.5em; font-weight: 700; }
 
@@ -205,10 +185,6 @@ h1 .gelb { color: var(--erkl-label); }
 .mk-rueck small { font-size: .6rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .mk:not(.offen):not(.weg):hover .mk-rueck { filter: brightness(1.08); }
 .mk.weg .face { opacity: .55; }
-.mk.weg .face[data-wer]::after {
-  content: attr(data-wer); position: absolute; bottom: 6px; left: 6px; max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  font-size: .62rem; font-weight: 700; color: #fff; background: var(--wer, var(--teal)); border-radius: 999px; padding: 1px 7px;
-}
 .mk.falsch .face { animation: wackeln .4s; border-color: var(--fehler); }
 @keyframes wackeln { 0%,100% { translate: 0 } 25% { translate: -4px 0 } 75% { translate: 4px 0 } }
 
@@ -242,8 +218,8 @@ details p { margin: 8px 0 2px; }
 .bon .mitte { text-align: center; margin: 0; color: #666; }
 .bon hr { border: 0; border-top: 1.5px dashed #999; margin: 12px 0; }
 .bon .zeile { display: flex; gap: 6px; }
-.bon .zeile span:first-child { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: clip; }
-.bon .zeile span:first-child::after { content: " ................................................"; color: #aaa; }
+.bon .zeile > span:first-child { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: clip; }
+.bon .zeile > span:first-child::after { content: " ................................................"; color: #aaa; }
 .bon .zeile .ohne { color: #b45309; }
 .bon .summe { font-weight: 700; font-size: .95rem; }
 .bon .knopfreihe { margin-top: 16px; font-family: var(--f-text); }
@@ -290,7 +266,6 @@ details p { margin: 8px 0 2px; }
 @media (max-width: 560px) {
   .eintrag { grid-template-columns: 2rem minmax(0, 1fr); }
   .eintrag .x { grid-column: 1 / -1; }
-  .zahlen { margin-left: 0; width: 100%; }
   .einst .knopf { margin-left: 0; }
   .paar { grid-template-columns: 1fr; }
   .paar .face { min-height: 110px; }
@@ -306,7 +281,7 @@ details p { margin: 8px 0 2px; }
   <header class="kopf">
     <div class="wegweiser"><span class="schild">Ethik</span> Schauplatz Einkaufszentrum · Begriffe für die Prüfung</div>
     <h1>Ethik-<span class="gelb">Memory</span></h1>
-    <p class="intro"><b>Allein:</b> Ordne die grünen Begriffe den gelben Erklärungen zu und sag zu jedem Begriff laut ein eigenes Beispiel. <b>Zu zweit oder zu viert:</b> Memory spielen. Ein Paar zählt nur mit Beispiel.</p>
+    <p class="intro">Finde zu jedem grünen Begriff die passende gelbe Erklärung. Sag bei jedem Paar laut <b>ein eigenes Beispiel</b>. So lernst du die Begriffe für die Prüfung.</p>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Spielart">
@@ -333,17 +308,7 @@ details p { margin: 8px 0 2px; }
         <button data-wert="0">alle</button>
       </div>
     </div>
-    <div class="feld" id="feld-spieler">
-      <span class="lbl" id="lbl-spieler">Spielende</span>
-      <div class="seg" role="group" aria-labelledby="lbl-spieler" id="seg-spieler">
-        <button data-wert="1">allein</button>
-        <button data-wert="2">2</button>
-        <button data-wert="3">3</button>
-        <button data-wert="4">4</button>
-      </div>
-    </div>
     <button class="knopf" id="neu">Neu mischen</button>
-    <div class="namen" id="namen"></div>
   </section>
 
   <main id="panel" role="tabpanel"></main>
@@ -448,8 +413,6 @@ details p { margin: 8px 0 2px; }
       bsp: 'An der Kasse stellt man sich hinten an und drängelt nicht vor.' }
   ];
 
-  var FARBEN = ['var(--p1)', 'var(--p2)', 'var(--p3)', 'var(--p4)'];
-
   /* ---------- Hilfen ---------- */
   function $(s) { return document.querySelector(s); }
   function esc(s) {
@@ -480,19 +443,10 @@ details p { margin: 8px 0 2px; }
 
   /* ---------- Einstellungen ---------- */
   var gespeichert = speicher.lies('einst', {}) || {};
-  var einst = {
-    modus: 'memory', set: 'pruefung', anzahl: 8, spieler: 2,
-    namen: ['Spieler 1', 'Spieler 2', 'Spieler 3', 'Spieler 4']
-  };
+  var einst = { modus: 'memory', set: 'pruefung', anzahl: 8 };
   if (['pruefung', 'erweiterung', 'alle'].indexOf(gespeichert.set) >= 0) einst.set = gespeichert.set;
   if ([0, 6, 8, 12].indexOf(gespeichert.anzahl) >= 0) einst.anzahl = gespeichert.anzahl;
-  if ([1, 2, 3, 4].indexOf(gespeichert.spieler) >= 0) einst.spieler = gespeichert.spieler;
-  if (Array.isArray(gespeichert.namen)) {
-    for (var gi = 0; gi < 4; gi++) {
-      if (typeof gespeichert.namen[gi] === 'string' && gespeichert.namen[gi].trim()) einst.namen[gi] = gespeichert.namen[gi].slice(0, 24);
-    }
-  }
-  function sichern() { speicher.schreib('einst', { set: einst.set, anzahl: einst.anzahl, spieler: einst.spieler, namen: einst.namen }); }
+  function sichern() { speicher.schreib('einst', { set: einst.set, anzahl: einst.anzahl }); }
 
   function pool() {
     return PAARE.filter(function (p) { return einst.set === 'alle' || p.set === einst.set; });
@@ -502,12 +456,10 @@ details p { margin: 8px 0 2px; }
     var n = einst.anzahl === 0 ? p.length : Math.min(einst.anzahl, p.length);
     return p.slice(0, n);
   }
-  function name(i) { return einst.namen[i] || ('Spieler ' + (i + 1)); }
 
   function zeigeEinst() {
     document.querySelectorAll('#seg-set button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.wert === einst.set)); });
     document.querySelectorAll('#seg-anzahl button').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.wert) === einst.anzahl)); });
-    document.querySelectorAll('#seg-spieler button').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.wert) === einst.spieler)); });
     document.querySelectorAll('.tab').forEach(function (t) {
       var an = t.dataset.modus === einst.modus;
       t.setAttribute('aria-selected', String(an));
@@ -515,18 +467,7 @@ details p { margin: 8px 0 2px; }
     });
     $('#panel').setAttribute('aria-labelledby', 'tab-' + einst.modus);
     $('#feld-anzahl').hidden = einst.modus === 'begriffe';
-    $('#feld-spieler').hidden = einst.modus !== 'memory';
     $('#neu').hidden = einst.modus === 'begriffe';
-    var namen = $('#namen');
-    namen.hidden = einst.modus !== 'memory' || einst.spieler < 2;
-    if (!namen.hidden) {
-      var h = '';
-      for (var i = 0; i < einst.spieler; i++) {
-        h += '<label for="name-' + i + '"><span class="punkt" style="background:' + FARBEN[i] + '"></span>' +
-          '<input id="name-' + i + '" data-i="' + i + '" maxlength="24" value="' + esc(name(i)) + '" aria-label="Name ' + (i + 1) + '"></label>';
-      }
-      namen.innerHTML = h;
-    }
   }
 
   /* ---------- Kartenseite ---------- */
@@ -555,7 +496,7 @@ details p { margin: 8px 0 2px; }
     M = {
       karten: mische(karten), offen: [], sperre: false, falschTimer: null,
       zuege: 0, sek: 0, uhr: null, gestartet: false,
-      aktiv: 0, punkte: [0, 0, 0, 0], liste: [], mitBsp: 0, aktPaar: null
+      liste: [], mitBsp: 0, aktPaar: null
     };
     zeichneMemory();
   }
@@ -577,23 +518,12 @@ details p { margin: 8px 0 2px; }
     h += '</div><div id="ende"></div>';
     $('#panel').innerHTML = h;
     zeichneStand();
-    meldung(einst.spieler > 1 ? name(0) + ' beginnt. Decke zwei Karten auf.' : 'Decke zwei Karten auf und finde Begriff und Erklärung.');
+    meldung('Decke zwei Karten auf und finde Begriff und Erklärung.');
   }
 
   function zeichneStand() {
-    var h = '';
-    if (einst.spieler > 1) {
-      for (var i = 0; i < einst.spieler; i++) {
-        var akt = i === M.aktiv && !M.fertig;
-        h += '<div class="spieler' + (akt ? ' aktiv' : '') + '" style="color:' + FARBEN[i] + '">' +
-          '<span class="punkt" style="background:' + FARBEN[i] + '"></span>' +
-          '<span style="color:var(--ink)">' + esc(name(i)) + '</span>' +
-          '<span class="pkt" style="color:var(--ink)">' + M.punkte[i] + '</span>' +
-          (akt ? '<span class="zug">am Zug</span>' : '') + '</div>';
-      }
-    }
     var gefunden = M.karten.filter(function (k) { return k.zustand === 'weg'; }).length / 2;
-    h += '<div class="zahlen"><span>Paare <b>' + gefunden + '/' + M.karten.length / 2 + '</b></span>' +
+    var h = '<div class="zahlen"><span>Paare <b>' + gefunden + '/' + M.karten.length / 2 + '</b></span>' +
       '<span>Züge <b>' + M.zuege + '</b></span><span>Zeit <b id="uhr">' + zeit(M.sek) + '</b></span></div>';
     $('#stand').innerHTML = h;
   }
@@ -628,13 +558,7 @@ details p { margin: 8px 0 2px; }
     });
     M.offen = [];
     M.sperre = false;
-    if (einst.spieler > 1) {
-      M.aktiv = (M.aktiv + 1) % einst.spieler;
-      zeichneStand();
-      meldung(name(M.aktiv) + ' ist am Zug.');
-    } else {
-      meldung('Weiter. Decke zwei Karten auf.');
-    }
+    meldung('Weiter. Decke zwei Karten auf.');
   }
 
   function klickKarte(i) {
@@ -667,48 +591,33 @@ details p { margin: 8px 0 2px; }
 
   function paarDialog(p) {
     M.aktPaar = p;
-    var mehr = einst.spieler > 1;
-    $('#dlg-wer').textContent = mehr ? name(M.aktiv) : 'Gut gemacht';
-    $('#dlg-wer').style.color = mehr ? FARBEN[M.aktiv] : '';
+    $('#dlg-wer').textContent = 'Gut gemacht';
     $('#dlg-paar').innerHTML = seite(p, 'b', true) + seite(p, 'e', true);
-    $('#dlg-aufgabe').innerHTML = 'Nenne laut ein <b>eigenes Beispiel</b> zu «' + esc(p.b) + '».' +
-      (mehr ? ' Die anderen entscheiden, ob es passt.' : '');
+    $('#dlg-aufgabe').innerHTML = 'Nenne laut ein <b>eigenes Beispiel</b> zu «' + esc(p.b) + '».';
     $('#dlg-bsp').textContent = p.bsp;
     $('#dlg-idee').open = false;
-    $('#dlg-ja').textContent = mehr ? 'Beispiel passt: Paar zählt' : 'Beispiel gesagt';
-    $('#dlg-nein').textContent = mehr ? 'Kein Beispiel: Karten zurück' : 'Weiter ohne Beispiel';
+    $('#dlg-ja').textContent = 'Beispiel gesagt';
+    $('#dlg-nein').textContent = 'Weiter ohne Beispiel';
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
     $('#dlg-ja').focus();
   }
 
   function paarEntscheid(mitBeispiel) {
     if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open');
-    var mehr = einst.spieler > 1;
     var p = M.aktPaar;
-    if (mehr && !mitBeispiel) {
-      M.offen.forEach(function (j) { karteEl(j).classList.remove('falsch'); });
-      M.falschTimer = setTimeout(zudecken, 600);
-      meldung('Ohne Beispiel zählt das Paar nicht. Die Karten werden wieder verdeckt.');
-      return;
-    }
     M.offen.forEach(function (j) {
       M.karten[j].zustand = 'weg';
       var el = karteEl(j);
-      if (mehr) {
-        el.querySelector('.face').setAttribute('data-wer', name(M.aktiv));
-        el.style.setProperty('--wer', FARBEN[M.aktiv]);
-      }
       karteZeigen(j);
       el.tabIndex = -1;
     });
     M.offen = [];
     M.sperre = false;
-    if (mehr) M.punkte[M.aktiv]++;
     if (mitBeispiel) M.mitBsp++;
-    M.liste.push({ p: p, wer: M.aktiv, bsp: mitBeispiel });
+    M.liste.push({ p: p, bsp: mitBeispiel });
     zeichneStand();
     if (M.karten.every(function (k) { return k.zustand === 'weg'; })) { memoryEnde(); return; }
-    meldung(mehr ? name(M.aktiv) + ' darf nochmals.' : 'Paar gefunden. Weiter so!');
+    meldung(mitBeispiel ? 'Paar gefunden. Weiter so!' : 'Paar gefunden. Versuch beim nächsten Paar ein Beispiel zu sagen.');
   }
   $('#dlg-ja').addEventListener('click', function () { paarEntscheid(true); });
   $('#dlg-nein').addEventListener('click', function () { paarEntscheid(false); });
@@ -717,12 +626,11 @@ details p { margin: 8px 0 2px; }
     M.fertig = true;
     stoppeUhr();
     zeichneStand();
-    var mehr = einst.spieler > 1;
     var paare = M.karten.length / 2;
     var schluessel = 'rekord:' + einst.set + ':' + paare;
     var rekord = speicher.lies(schluessel, null);
     var neuerRekord = false;
-    if (!mehr && (!rekord || M.zuege < rekord.zuege || (M.zuege === rekord.zuege && M.sek < rekord.sek))) {
+    if ((!rekord || M.zuege < rekord.zuege || (M.zuege === rekord.zuege && M.sek < rekord.sek))) {
       speicher.schreib(schluessel, { zuege: M.zuege, sek: M.sek });
       neuerRekord = !!rekord;
       rekord = { zuege: M.zuege, sek: M.sek };
@@ -733,24 +641,14 @@ details p { margin: 8px 0 2px; }
     var h = '<div class="bon" role="status">' +
       '<h3>ETHIK-MARKT</h3><p class="mitte">Schauplatz Einkaufszentrum</p><p class="mitte">' + esc(datum) + '</p><hr>';
     M.liste.forEach(function (e) {
-      var rechts = mehr ? esc(name(e.wer)) : (e.bsp ? 'mit Bsp.' : '<span class="ohne">ohne Bsp.</span>');
+      var rechts = e.bsp ? 'mit Bsp.' : '<span class="ohne">ohne Bsp.</span>';
       h += '<div class="zeile"><span>' + String(e.p.n).padStart(2, '0') + ' ' + esc(e.p.b) + '</span><span>' + rechts + '</span></div>';
     });
     h += '<hr>';
-    if (mehr) {
-      var max = Math.max.apply(null, M.punkte.slice(0, einst.spieler));
-      var sieger = [];
-      for (var i = 0; i < einst.spieler; i++) {
-        h += '<div class="zeile summe"><span>' + esc(name(i)) + '</span><span>' + M.punkte[i] + ' Paare</span></div>';
-        if (M.punkte[i] === max) sieger.push(name(i));
-      }
-      h += '<hr><p class="mitte"><b>' + (sieger.length > 1 ? 'Unentschieden: ' + esc(sieger.join(', ')) : 'Gewonnen: ' + esc(sieger[0])) + '</b></p>';
-    } else {
-      h += '<div class="zeile summe"><span>Paare mit Beispiel</span><span>' + M.mitBsp + '/' + paare + '</span></div>';
-    }
+    h += '<div class="zeile summe"><span>Paare mit Beispiel</span><span>' + M.mitBsp + '/' + paare + '</span></div>';
     h += '<div class="zeile"><span>Züge</span><span>' + M.zuege + '</span></div>' +
       '<div class="zeile"><span>Zeit</span><span>' + zeit(M.sek) + '</span></div>';
-    if (!mehr && rekord) {
+    if (rekord) {
       h += '<div class="zeile"><span>Bestwert (' + paare + ' Paare)</span><span>' + rekord.zuege + ' Züge</span></div>';
       if (neuerRekord) h += '<p class="mitte"><b>Neuer Bestwert!</b></p>';
     }
@@ -910,16 +808,6 @@ details p { margin: 8px 0 2px; }
   $('#seg-anzahl').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     einst.anzahl = Number(b.dataset.wert); sichern(); starteModus();
-  });
-  $('#seg-spieler').addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    einst.spieler = Number(b.dataset.wert); sichern(); starteModus();
-  });
-  $('#namen').addEventListener('input', function (e) {
-    var i = Number(e.target.dataset.i);
-    einst.namen[i] = e.target.value.slice(0, 24) || ('Spieler ' + (i + 1));
-    sichern();
-    if (M && einst.modus === 'memory') zeichneStand();
   });
   $('#neu').addEventListener('click', starteModus);
   $('#panel').addEventListener('click', function (e) {

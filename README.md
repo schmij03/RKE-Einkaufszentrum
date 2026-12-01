@@ -10,13 +10,23 @@ Online-Memory zum RKE-Lernset «Begriffe lernen für die Prüfung» (Ethik, Scha
 
 ## Spielarten
 
-- **Memory:** allein oder mit 2 bis 4 Spielenden. Nach jedem gefundenen Paar muss ein eigenes Beispiel genannt werden. Ohne Beispiel zählt das Paar nicht und die Karten werden wieder verdeckt. Am Schluss gibt es einen Kassenzettel mit allen Paaren.
+- **Memory:** für eine Person. Nach jedem gefundenen Paar sagt man laut ein eigenes Beispiel. Am Schluss gibt es einen Kassenzettel mit allen Paaren (mit oder ohne Beispiel), Zügen, Zeit und Bestwert.
 - **Zuordnen:** Begriffe und Erklärungen liegen offen. Begriff antippen, dann die passende Erklärung (oder umgekehrt).
 - **Alle Begriffe:** Übersicht mit Erklärung und Beispiel, mit Selbsttest-Modus (Erklärungen verdeckt).
 
 Wählbar: Prüfung, Erweiterung oder alle 24 Begriffe sowie 6, 8, 12 oder alle Paare.
 
 Direktlinks: `index.html#memory`, `index.html#zuordnen`, `index.html#begriffe`.
+
+## Online stellen (GitHub Pages)
+
+Der Workflow `.github/workflows/pages.yml` veröffentlicht die Seite bei jedem Push auf `main` automatisch.
+
+Einmalig nötig: Im Repo unter **Settings → Pages → Build and deployment → Source** den Eintrag **GitHub Actions** wählen. Danach unter **Actions** den Workflow «GitHub Pages» einmal mit **Run workflow** starten.
+
+Adresse danach: https://schmij03.github.io/RKE-Einkaufszentrum/
+
+Hinweis: GitHub Pages für private Repos braucht GitHub Pro (oder Team/Enterprise). Ohne Pro muss das Repo öffentlich sein.
 
 ## Technik
 
