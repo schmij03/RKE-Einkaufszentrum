@@ -25,15 +25,15 @@ Vorschlag für das Lernen der Begriffe:
 
 Differenzieren:
 
-- Wer mehr Unterstützung braucht, startet mit **6 Paaren**. Wer schnell ist, nimmt **20** oder **alle 40**.
+- Wer mehr Unterstützung braucht, startet mit **6 Paaren**. Wer schnell ist, nimmt **20** oder **alle 35**.
 - Die Paare werden bei jedem Spiel neu zufällig gezogen. So kommen mit der Zeit alle Begriffe dran.
 - Den Kassenzettel am Schluss eines Memorys kann man der Lehrperson zeigen. Er listet die Paare mit und ohne Beispiel, die Züge und die Zeit.
 
 ## Inhalt
 
-40 Begriffe, alphabetisch geordnet und durchnummeriert. Die App unterscheidet nicht zwischen Prüfungsbegriffen und weiteren Begriffen, damit die SuS alles lernen und nicht nur, was an der Prüfung vorkommt.
+35 Begriffe, alphabetisch geordnet und durchnummeriert. Die App unterscheidet nicht zwischen Prüfungsbegriffen und weiteren Begriffen, damit die SuS alles lernen und nicht nur, was an der Prüfung vorkommt. Alle Begriffe passen zum Schauplatz Einkaufszentrum und zum Thema Tierwohl, also zu Essen, Einkaufen und Konsum. Allgemeine Begriffe ohne Bezug zum Thema (zum Beispiel Ethik, Moral oder Norm) sind bewusst nicht dabei.
 
-Argument, Bedürfnis, Eigenverantwortung, Ethik, fairer Handel, Fairness, Freiheit, Gegenargument, Gemeinschaft, Genuss, Gerechtigkeit, Gesundheit, Gruppendruck, Kompromiss, Konsum, Label, Lebensmittelverschwendung, Massentierhaltung, Mitgefühl, Moral, Nachhaltigkeit, Norm, philosophische Frage, Regionalität, Religion, Respekt, Rücksicht, Sichtweise, Sparsamkeit, Statussymbol, Tierwohl, Tradition, Unterstützung, vegan, Vegetarismus, Verantwortung, Werbung, Wert, Wertkonflikt, Wunsch.
+Argument, Bedürfnis, Eigenverantwortung, fairer Handel, Fairness, Freiheit, Gegenargument, Gemeinschaft, Genuss, Gerechtigkeit, Gesundheit, Kompromiss, Konsum, Label, Lebensmittelverschwendung, Massentierhaltung, Mitgefühl, Nachhaltigkeit, philosophische Frage, Regionalität, Religion, Respekt, Rücksicht, Sichtweise, Sparsamkeit, Tierwohl, Tradition, Unterstützung, vegan, Vegetarismus, Verantwortung, Werbung, Wert, Wertkonflikt, Wunsch.
 
 Für Lehrpersonen: Enthalten sind alle Begriffe des gedruckten Lernsets und alle Begriffe der Prüfungen «Menü fürs Klassenlager» (A1e, A1f, B1f), auch alle Werte aus deren Wortlisten. Die Erklärungen der zwölf Lernset-Begriffe stimmen wörtlich mit den gedruckten Karten überein. Zu jedem Begriff gibt es eine Beispiel-Idee aus dem Alltag.
 
@@ -45,7 +45,7 @@ Alle Spielarten sind für eine Person gedacht.
 - **Zuordnen:** Begriffe und Erklärungen liegen offen. Begriff antippen, dann die passende Erklärung (oder umgekehrt). Fehler werden gezählt.
 - **Alle Begriffe:** Übersicht mit Erklärung und Beispiel, mit Selbsttest-Modus (Erklärungen verdeckt, einzeln aufdecken).
 
-Wählbar in Memory und Zuordnen: 6, 8, 12, 20 oder alle 40 Paare.
+Wählbar in Memory und Zuordnen: 6, 8, 12, 20 oder alle 35 Paare.
 
 ## Datenschutz
 
