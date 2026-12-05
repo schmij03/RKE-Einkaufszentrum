@@ -23,6 +23,8 @@ Vorschlag für das Lernen der Begriffe:
 3. **Memory:** Karten verdeckt aufdecken und Paare finden. Erst nach einem eigenen Beispiel auf «Beispiel gesagt» tippen.
 4. **Selbsttest:** In «Alle Begriffe» die Erklärungen verdecken und einzeln prüfen, ob man sie auswendig weiss.
 
+Wichtig für schwächere SuS: Die App zeigt mehr Begriffe, als an der Prüfung vorkommen. Damit niemand alles Wort für Wort auswendig lernt, steht oben in der App ein Hinweis: Die Erklärungen müssen nicht auswendig gelernt werden, nicht jeder Begriff kommt an der Prüfung dran, wichtig sind Verständnis und ein eigenes Beispiel. Es hilft, das in der Klasse auch mündlich zu sagen. Als Minimum eignen sich die zwölf Begriffe des gedruckten Lernsets.
+
 Differenzieren:
 
 - Wer mehr Unterstützung braucht, startet mit **6 Paaren**. Wer schnell ist, nimmt **20** oder **alle 35**.

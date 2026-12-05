@@ -102,6 +102,7 @@ h1 {
 h1 .gelb { color: var(--erkl-label); }
 .intro { margin: 0; max-width: 68ch; color: var(--muted); }
 .intro b { color: var(--ink); }
+.intro + .intro { margin-top: .5em; }
 
 /* Tabs */
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 2px solid var(--line); }
@@ -287,6 +288,7 @@ details p { margin: 8px 0 2px; }
     <div class="wegweiser"><span class="schild">RKE</span> Ethik · Schauplatz Einkaufszentrum · Begriffe lernen</div>
     <h1>Ethik-<span class="gelb">Memory</span></h1>
     <p class="intro">Finde zu jedem grünen Begriff die passende gelbe Erklärung. Sag bei jedem Paar laut <b>ein eigenes Beispiel</b>. So lernst du die wichtigen Begriffe zum Schauplatz Einkaufszentrum.</p>
+    <p class="intro"><b>Gut zu wissen:</b> Du musst die Erklärungen nicht Wort für Wort auswendig lernen, und an der Prüfung kommt nicht jeder Begriff dran. Wichtig ist, dass du die Begriffe verstehst und mit einem eigenen Beispiel erklären kannst.</p>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Spielart">
@@ -821,7 +823,7 @@ details p { margin: 8px 0 2px; }
     var h = '<div class="liste-kopf"><label for="selbsttest"><input type="checkbox" id="selbsttest"' + (selbsttest ? ' checked' : '') +
       '> Selbsttest: Erklärungen verdecken</label></div>';
     h += '<section class="gruppe' + (selbsttest ? ' verdeckt' : '') + '"><h2>Alle ' + PAARE.length + ' Begriffe</h2>' +
-      '<p class="hinweis">Alphabetisch geordnet. Lies die Erklärung und das Beispiel. Überleg dir dann ein eigenes Beispiel.</p>';
+      '<p class="hinweis">Alphabetisch geordnet. Lies die Erklärung und das Beispiel. Überleg dir dann ein eigenes Beispiel. Erklär den Begriff in deinen eigenen Worten, du musst den Text nicht auswendig können.</p>';
     PAARE.forEach(function (p) {
       h += '<article class="eintrag"><span class="n">' + p.n + '</span>' +
         '<span class="t" lang="de-CH">' + esc(p.b) + '</span>' +
